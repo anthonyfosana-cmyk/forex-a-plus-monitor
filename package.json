@@ -1,0 +1,19 @@
+{
+  "name": "six-month-paper-trader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Donchian breakout paper-trading bot with a timestamped journal, risk engine and kill switches.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "cycle": "node src/cycle.js",
+    "replay": "node src/replay.js",
+    "replay:6":"node src/replay.js --months 6",
+    "alerts": "node src/alerts.js",
+    "monitor:replay": "node src/monitorReplay.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
