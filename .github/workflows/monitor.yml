@@ -1,0 +1,53 @@
+name: forex-monitor
+
+# Runs the paper monitor every 5 minutes on a GitHub runner, so it keeps
+# ticking while the Freebuff machine is idle. Same code, same data files and
+# same rules as the local tick; the fixed Site snapshot is refreshed each run.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: tick, approve or reject
+        required: true
+        default: tick
+      alert_id:
+        description: alert id (only for approve or reject)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex-monitor
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run monitor
+        env:
+          MONITOR_PUSH_SECRET: ${{ secrets.MONITOR_PUSH_SECRET }}
+        run: node src/monitorTick.js "${{ inputs.action || 'tick' }}" "${{ inputs.alert_id }}"
+
+      - name: Save state
+        run: |
+          git config user.name "monitor-bot"
+          git config user.email "monitor-bot@users.noreply.github.com"
+          git add data/monitor-state.json data/monitor-journal.jsonl
+          if git diff --cached --quiet; then
+            echo "no state change"
+          else
+            git commit -m "monitor: state update $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
