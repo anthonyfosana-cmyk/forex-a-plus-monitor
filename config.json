@@ -1,0 +1,47 @@
+{
+  "run": {
+    "startingEquity": 100000,
+    "accountCurrency": "USD",
+    "hypothesis": "Breakouts from quiet ranges continue."
+  },
+  "strategy": {
+    "name": "Donchian breakout",
+    "entryBars": 20,
+    "exitBars": 10,
+    "atrBars": 14,
+    "stopAtrMultiple": 2
+  },
+  "risk": {
+    "riskPerTradePct": 1,
+    "maxDrawdownPct": 20,
+    "singleLossLimitPct": 1,
+    "executionTolerancePct": 0.25,
+    "minUnits": 1000,
+    "unitStep": 1000
+  },
+  "costs": {
+    "stopSlippagePips": 0.5
+  },
+  "instruments": [
+    {
+      "symbol": "EUR/USD",
+      "feedSymbol": "EURUSD=X",
+      "pip": 0.0001,
+      "quote": "USD",
+      "decimals": 5,
+      "spreadPips": 0.6,
+      "slippagePips": 0.3,
+      "maxSpreadPips": 2.0
+    },
+    {
+      "symbol": "USD/JPY",
+      "feedSymbol": "USDJPY=X",
+      "pip": 0.01,
+      "quote": "JPY",
+      "decimals": 3,
+      "spreadPips": 0.7,
+      "slippagePips": 0.3,
+      "maxSpreadPips": 2.0
+    }
+  ]
+}
