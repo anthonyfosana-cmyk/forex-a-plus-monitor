@@ -1,0 +1,8 @@
+node_modules/
+# Everything in data/ stays out of git, except the monitor state and journal,
+# which the GitHub Actions tick commits back so the paper run survives.
+data/*
+!data/monitor-state.json
+!data/monitor-journal.jsonl
+*.log
+.tools/
