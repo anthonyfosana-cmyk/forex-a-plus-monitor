@@ -6,72 +6,72 @@
   "cash": 107575.3,
   "equity": 107575.3,
   "peakEquity": 107575.3,
-  "lastCheckAt": "2026-12-16T06:28:28.094Z",
+  "lastCheckAt": "2026-12-16T06:34:18.311Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-16T06:00:00.000Z",
-    "GBP/USD": "2026-12-16T06:00:00.000Z",
-    "USD/JPY": "2026-12-16T06:00:00.000Z",
-    "USD/CHF": "2026-12-16T06:00:00.000Z",
-    "USD/CAD": "2026-12-16T06:00:00.000Z",
-    "AUD/USD": "2026-12-16T06:00:00.000Z",
-    "NZD/USD": "2026-12-16T06:00:00.000Z"
+    "EUR/USD": "2026-12-16T06:15:00.000Z",
+    "GBP/USD": "2026-12-16T06:15:00.000Z",
+    "USD/JPY": "2026-12-16T06:15:00.000Z",
+    "USD/CHF": "2026-12-16T06:15:00.000Z",
+    "USD/CAD": "2026-12-16T06:15:00.000Z",
+    "AUD/USD": "2026-12-16T06:15:00.000Z",
+    "NZD/USD": "2026-12-16T06:15:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 1.07434,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 1.07423,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (round, ema, ema) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 1.28157,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 1.28151,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 161.974,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 162.023,
       "trend": "long",
-      "fired": false,
-      "reason": "levels touched (ema, ema) but no setup completed"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "USD/CHF": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 0.87008,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 0.87025,
       "trend": "long",
-      "fired": false,
-      "reason": "round number 0.87000 touched, but no confirmation candle (close 0.87008)"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "USD/CAD": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 1.44456,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 1.44439,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 0.64185,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 0.64189,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, swing, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-16T06:28:28.094Z",
-      "barTime": "2026-12-16T06:00:00.000Z",
-      "price": 0.53447,
+      "at": "2026-12-16T06:34:18.311Z",
+      "barTime": "2026-12-16T06:15:00.000Z",
+      "price": 0.53465,
       "trend": "short",
       "fired": false,
-      "reason": "levels touched (round, ema, ema) but no setup completed"
+      "reason": "round number 0.53500 touched, but no confirmation candle (close 0.53465)"
     }
   },
   "marketOpen": true,
@@ -1016,6 +1016,40 @@
       "status": "approved",
       "resolvedAt": "2026-12-16T04:31:53.709Z",
       "orderId": "68efaf96-8030-4a9a-a913-1762fd4fb734"
+    },
+    {
+      "id": "fbe0e01c-ce0a-4050-90d0-18dec607719b",
+      "createdAt": "2026-12-16T06:34:18.311Z",
+      "expiresAt": "2026-12-16T07:19:18.311Z",
+      "pair": "USD/JPY",
+      "direction": "long",
+      "pattern": "brc",
+      "entry": 162.023,
+      "stop": 161.952,
+      "takeProfit": 162.165,
+      "riskPips": 7.1,
+      "level": {
+        "type": "round",
+        "label": "round number 162.000",
+        "price": 162
+      },
+      "confirmation": "close_back",
+      "trend": "long",
+      "signal": {
+        "time": "2026-12-16T06:15:00.000Z",
+        "date": "2026-12-16"
+      },
+      "reasons": [
+        "H1 trend up: EMA50 161.76787 > EMA200 161.21460, rising",
+        "BRC: broke round number 162.000 at 05:00Z, retested and held",
+        "confirmation: close_back (body 63%, close at 80% of range)",
+        "stop 7.1 pips below round level",
+        "risk 7.1 pips, within the 15 pip limit",
+        "target 2R at 162.165"
+      ],
+      "status": "pending",
+      "resolvedAt": null,
+      "orderId": null
     }
   ],
   "orders": [
@@ -1128,12 +1162,12 @@
     }
   ],
   "counts": {
-    "checks": 361,
-    "alerts": 27,
+    "checks": 368,
+    "alerts": 28,
     "approved": 4,
     "rejected": 1,
     "expired": 19,
-    "suppressed": 20,
+    "suppressed": 21,
     "orders": 4,
     "closed": 4,
     "cleared": 3
