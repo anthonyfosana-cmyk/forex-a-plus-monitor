@@ -1,0 +1,8 @@
+name = "forex-monitor-trigger"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Free cron trigger: every 5 minutes, call workflow_dispatch for the monitor.
+# GITHUB_TOKEN is a Worker secret. Do not put it in this file.
+[triggers]
+crons = ["*/5 * * * *"]

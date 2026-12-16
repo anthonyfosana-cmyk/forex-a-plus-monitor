@@ -1,11 +1,10 @@
 name: forex-monitor
 
-# Runs the paper monitor every 5 minutes on a GitHub runner, so it keeps
-# ticking while the Freebuff machine is idle. Same code, same data files and
-# same rules as the local tick; the fixed Site snapshot is refreshed each run.
+# Runs the paper monitor on a GitHub runner. The free Cloudflare Worker in
+# cloudflare/ calls workflow_dispatch every 5 minutes, because GitHub's own
+# schedule can skip or delay runs. Same code, same data files and same rules;
+# the fixed Site snapshot is refreshed each run.
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       action:
