@@ -1186,9 +1186,9 @@
         "risk 9.9 pips, within the 15 pip limit",
         "target 2R at 0.53142"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-16T14:50:56.534Z",
+      "orderId": "9205b840-10e3-4c11-aa08-95a9bff5d9eb"
     }
   ],
   "orders": [
@@ -1325,16 +1325,33 @@
       "netPnl": 1469.84,
       "rMultiple": 1.37,
       "closedAt": "2026-12-16T08:27:25.103Z"
+    },
+    {
+      "id": "9205b840-10e3-4c11-aa08-95a9bff5d9eb",
+      "alertId": "1e846d3a-bc3c-4faa-8878-abdf58ddc09f",
+      "symbol": "NZD/USD",
+      "quote": "USD",
+      "side": "short",
+      "units": 1101000,
+      "entryPrice": 0.53339,
+      "stop": 0.53438,
+      "takeProfit": 0.53142,
+      "riskPips": 9.9,
+      "riskUsd": 1089.74,
+      "openedAt": "2026-12-16T14:50:56.534Z",
+      "status": "open",
+      "lastPrice": 0.53339,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 515,
     "alerts": 32,
-    "approved": 5,
+    "approved": 6,
     "rejected": 1,
     "expired": 22,
     "suppressed": 29,
-    "orders": 5,
+    "orders": 6,
     "closed": 5,
     "cleared": 3
   }

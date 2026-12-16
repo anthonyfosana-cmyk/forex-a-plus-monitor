@@ -1,7 +1,16 @@
 {
- "updatedAt": "2026-12-16T14:47:19.387Z",
+ "updatedAt": "2026-12-16T14:50:56.877Z",
  "lastCheckAt": "2026-12-16T14:47:18.761Z",
- "open": [],
+ "open": [
+  {
+   "pair": "NZD/USD",
+   "direction": "short",
+   "entry": 0.53339,
+   "stop": 0.53438,
+   "takeProfit": 0.53142,
+   "openedAt": "2026-12-16T14:50:56.534Z"
+  }
+ ],
  "closedCount": 5,
  "wins": 5,
  "losses": 0,
@@ -67,26 +76,7 @@
    "netPnl": 1469.84
   }
  ],
- "pending": [
-  {
-   "id": "1e846d3a-bc3c-4faa-8878-abdf58ddc09f",
-   "pair": "NZD/USD",
-   "direction": "short",
-   "entry": 0.53339,
-   "stop": 0.53438,
-   "takeProfit": 0.53142,
-   "riskPips": 9.9,
-   "level": "EMA50 0.53428",
-   "reasons": [
-    "H1 trend down: EMA50 0.53548 < EMA200 0.53845, falling",
-    "pullback to EMA50 0.53428, 8.9 pips away, held on the close",
-    "confirmation: close_back (body 94%, close at 0% of range)",
-    "stop 9.9 pips above ema level",
-    "risk 9.9 pips, within the 15 pip limit",
-    "target 2R at 0.53142"
-   ]
-  }
- ],
- "approvedCount": 5,
- "ordersCount": 5
+ "pending": [],
+ "approvedCount": 6,
+ "ordersCount": 6
 }
