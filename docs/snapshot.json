@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T03:27:52.865Z",
- "lastCheckAt": "2026-12-16T03:27:52.451Z",
+ "updatedAt": "2026-12-16T03:53:24.959Z",
+ "lastCheckAt": "2026-12-16T03:53:24.289Z",
  "open": [],
  "closedCount": 3,
  "wins": 3,
@@ -43,7 +43,26 @@
    "netPnl": 1967.73
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "id": "c82e8846-49c5-4a55-bced-d16ea4b7b638",
+   "pair": "USD/CHF",
+   "direction": "long",
+   "entry": 0.87054,
+   "stop": 0.86916,
+   "takeProfit": 0.8733,
+   "riskPips": 13.8,
+   "level": "round number 0.87000",
+   "reasons": [
+    "H1 trend up: EMA50 0.86628 > EMA200 0.85883, rising",
+    "pullback to round number 0.87000, 5.4 pips away, held on the close",
+    "confirmation: close_back (body 64%, close at 68% of range)",
+    "stop 13.8 pips below round level",
+    "risk 13.8 pips, within the 15 pip limit",
+    "target 2R at 0.87330"
+   ]
+  }
+ ],
  "approvedCount": 3,
  "ordersCount": 3
 }
