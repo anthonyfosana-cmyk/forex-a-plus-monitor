@@ -4,74 +4,74 @@
   "startedOn": "2026-12-13",
   "startingEquity": 100000,
   "cash": 105636.08,
-  "equity": 105636.08,
-  "peakEquity": 105636.08,
-  "lastCheckAt": "2026-12-16T04:30:17.443Z",
+  "equity": 106407.3,
+  "peakEquity": 106407.3,
+  "lastCheckAt": "2026-12-16T04:50:36.950Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-16T04:15:00.000Z",
-    "GBP/USD": "2026-12-16T04:15:00.000Z",
-    "USD/JPY": "2026-12-16T04:15:00.000Z",
-    "USD/CHF": "2026-12-16T04:15:00.000Z",
-    "USD/CAD": "2026-12-16T04:15:00.000Z",
-    "AUD/USD": "2026-12-16T04:15:00.000Z",
-    "NZD/USD": "2026-12-16T04:15:00.000Z"
+    "EUR/USD": "2026-12-16T04:30:00.000Z",
+    "GBP/USD": "2026-12-16T04:30:00.000Z",
+    "USD/JPY": "2026-12-16T04:30:00.000Z",
+    "USD/CHF": "2026-12-16T04:30:00.000Z",
+    "USD/CAD": "2026-12-16T04:30:00.000Z",
+    "AUD/USD": "2026-12-16T04:30:00.000Z",
+    "NZD/USD": "2026-12-16T04:30:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 1.07446,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 1.07434,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (round, ema, ema) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 1.28199,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 1.2818,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 161.953,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 162,
       "trend": "long",
       "fired": false,
-      "reason": "levels touched (ema, ema) but no setup completed"
+      "reason": "levels touched (round, ema, ema) but no setup completed"
     },
     "USD/CHF": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 0.87016,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 0.87019,
       "trend": "long",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "round number 0.87000 touched, but no confirmation candle (close 0.87019)"
     },
     "USD/CAD": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 1.44402,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 1.44413,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 0.64313,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 0.64276,
       "trend": "short",
       "fired": true,
       "reason": "A+ setup"
     },
     "NZD/USD": {
-      "at": "2026-12-16T04:30:17.443Z",
-      "barTime": "2026-12-16T04:15:00.000Z",
-      "price": 0.5351,
+      "at": "2026-12-16T04:50:36.950Z",
+      "barTime": "2026-12-16T04:30:00.000Z",
+      "price": 0.53499,
       "trend": "short",
-      "fired": false,
-      "reason": "levels touched (session, swing, ema, ema) but no setup completed"
+      "fired": true,
+      "reason": "A+ setup"
     }
   },
   "marketOpen": true,
@@ -1113,17 +1113,17 @@
       "riskUsd": 1055.93,
       "openedAt": "2026-12-16T04:31:53.709Z",
       "status": "open",
-      "lastPrice": 0.64313,
-      "unrealized": 0
+      "lastPrice": 0.6427561640739441,
+      "unrealized": 771.22
     }
   ],
   "counts": {
-    "checks": 319,
+    "checks": 326,
     "alerts": 27,
     "approved": 4,
     "rejected": 1,
     "expired": 19,
-    "suppressed": 16,
+    "suppressed": 18,
     "orders": 4,
     "closed": 3,
     "cleared": 3
