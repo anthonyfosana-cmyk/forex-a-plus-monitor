@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T12:46:33.770Z",
- "lastCheckAt": "2026-12-16T12:46:33.451Z",
+ "updatedAt": "2026-12-16T13:03:31.429Z",
+ "lastCheckAt": "2026-12-16T13:03:30.963Z",
  "open": [],
  "closedCount": 5,
  "wins": 5,
@@ -67,62 +67,7 @@
    "netPnl": 1469.84
   }
  ],
- "pending": [
-  {
-   "id": "ab22a162-7b8b-4125-b764-86aee4ae8432",
-   "pair": "GBP/USD",
-   "direction": "short",
-   "entry": 1.27465,
-   "stop": 1.27553,
-   "takeProfit": 1.27289,
-   "riskPips": 8.8,
-   "level": "round number 1.27500",
-   "reasons": [
-    "H1 trend down: EMA50 1.28392 < EMA200 1.29288, falling",
-    "pullback to round number 1.27500, 3.5 pips away, held on the close",
-    "confirmation: close_back (body 100%, close at 0% of range)",
-    "stop 8.8 pips above round level",
-    "risk 8.8 pips, within the 15 pip limit",
-    "target 2R at 1.27289"
-   ]
-  },
-  {
-   "id": "c5bc8776-fcce-4b78-95ca-90d30f01d925",
-   "pair": "USD/JPY",
-   "direction": "long",
-   "entry": 162.007,
-   "stop": 161.911,
-   "takeProfit": 162.199,
-   "riskPips": 9.6,
-   "level": "session low (london) 161.921",
-   "reasons": [
-    "H1 trend up: EMA50 161.82934 > EMA200 161.26332, rising",
-    "pullback to session low (london) 161.921, 8.6 pips away, held on the close",
-    "confirmation: close_back (body 51%, close at 86% of range)",
-    "stop 9.6 pips below session level",
-    "risk 9.6 pips, within the 15 pip limit",
-    "target 2R at 162.199"
-   ]
-  },
-  {
-   "id": "d30b1e1d-97fb-4b07-9298-00582e60a259",
-   "pair": "USD/CHF",
-   "direction": "long",
-   "entry": 0.87114,
-   "stop": 0.87003,
-   "takeProfit": 0.87336,
-   "riskPips": 11.1,
-   "level": "EMA50 0.87013",
-   "reasons": [
-    "H1 trend up: EMA50 0.86761 > EMA200 0.85986, rising",
-    "pullback to EMA50 0.87013, 10.1 pips away, held on the close",
-    "confirmation: close_back (body 57%, close at 95% of range)",
-    "stop 11.1 pips below ema level",
-    "risk 11.1 pips, within the 15 pip limit",
-    "target 2R at 0.87336"
-   ]
-  }
- ],
+ "pending": [],
  "approvedCount": 5,
  "ordersCount": 5
 }
