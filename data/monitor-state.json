@@ -4,74 +4,74 @@
   "startedOn": "2026-12-13",
   "startingEquity": 100000,
   "cash": 109045.14,
-  "equity": 109451.83,
-  "peakEquity": 109608.22,
-  "lastCheckAt": "2026-12-16T15:57:51.113Z",
+  "equity": 110264,
+  "peakEquity": 110264,
+  "lastCheckAt": "2026-12-16T16:08:39.450Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-16T15:30:00.000Z",
-    "GBP/USD": "2026-12-16T15:30:00.000Z",
-    "USD/JPY": "2026-12-16T15:30:00.000Z",
-    "USD/CHF": "2026-12-16T15:30:00.000Z",
-    "USD/CAD": "2026-12-16T15:30:00.000Z",
-    "AUD/USD": "2026-12-16T15:30:00.000Z",
-    "NZD/USD": "2026-12-16T15:30:00.000Z"
+    "EUR/USD": "2026-12-16T15:45:00.000Z",
+    "GBP/USD": "2026-12-16T15:45:00.000Z",
+    "USD/JPY": "2026-12-16T15:45:00.000Z",
+    "USD/CHF": "2026-12-16T15:45:00.000Z",
+    "USD/CAD": "2026-12-16T15:45:00.000Z",
+    "AUD/USD": "2026-12-16T15:45:00.000Z",
+    "NZD/USD": "2026-12-16T15:45:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 1.06975,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 1.0686,
       "trend": "short",
-      "fired": false,
-      "reason": "round number 1.07000 touched, but no confirmation candle (close 1.06975)"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "GBP/USD": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 1.27641,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 1.27408,
       "trend": "short",
       "fired": false,
-      "reason": "levels touched (ema) but no setup completed"
+      "reason": "levels touched (round) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 161.995,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 162.117,
       "trend": "long",
-      "fired": false,
-      "reason": "levels touched (session, swing, ema) but no setup completed"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "USD/CHF": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 0.87184,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 0.87194,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "USD/CAD": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 1.44657,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 1.44722,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (round, ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 0.63951,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 0.63845,
       "trend": "short",
       "fired": false,
-      "reason": "levels touched (session, round, swing, ema) but no setup completed"
+      "reason": "levels touched (round) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-16T15:57:51.113Z",
-      "barTime": "2026-12-16T15:30:00.000Z",
-      "price": 0.53302,
+      "at": "2026-12-16T16:08:39.450Z",
+      "barTime": "2026-12-16T15:45:00.000Z",
+      "price": 0.53228,
       "trend": "short",
       "fired": false,
-      "reason": "levels touched (session, round, swing, ema, ema) but no setup completed"
+      "reason": "levels touched (ema) but no setup completed"
     }
   },
   "marketOpen": true,
@@ -1340,17 +1340,17 @@
       "riskUsd": 1089.74,
       "openedAt": "2026-12-16T14:50:56.534Z",
       "status": "open",
-      "lastPrice": 0.5330206155776978,
-      "unrealized": 406.69
+      "lastPrice": 0.5322829484939575,
+      "unrealized": 1218.86
     }
   ],
   "counts": {
-    "checks": 543,
+    "checks": 550,
     "alerts": 32,
     "approved": 6,
     "rejected": 1,
     "expired": 22,
-    "suppressed": 33,
+    "suppressed": 35,
     "orders": 6,
     "closed": 5,
     "cleared": 3
