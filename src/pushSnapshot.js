@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
-const { DATA_DIR, readJson, writeJson, ROOT } = require('./util');
+const { DATA_DIR, readJson, writeJson, ROOT, round } = require('./util');
 const monitor = require('./monitor');
 const monitorConfig = require('../monitor.json');
 const chartData = require('./chartData');
@@ -39,6 +39,7 @@ function snapshotOf(state) {
   return {
     updatedAt: new Date().toISOString(),
     lastCheckAt: state.lastCheckAt || null,
+    // One trade at a time: while this list is not empty, no new alert can fire.
     open: open.map((order) => ({
       pair: order.symbol,
       direction: order.side,
@@ -67,13 +68,33 @@ function snapshotOf(state) {
   };
 }
 
+// A richer snapshot for the GitHub Pages page. It keeps every field of the
+// pushed snapshot and adds chart data for pending alerts plus the risk rules,
+// so the always-on page can draw each setup's chart without a server.
 function pagesSnapshotOf(state) {
   const base = snapshotOf(state);
   const config = monitorConfig;
+  const startingEquity = (state && Number.isFinite(state.startingEquity))
+    ? state.startingEquity
+    : (config.account && Number.isFinite(config.account.startingEquity) ? config.account.startingEquity : 100000);
+  const closedOrders = (state.orders || []).filter((order) => order.status === 'closed');
+  const realizedPnl = closedOrders.reduce((sum, order) => sum + (Number(order.netPnl) || 0), 0);
+  const openOrders = (state.orders || []).filter((order) => order.status === 'open');
+  const unrealizedPnl = openOrders.reduce((sum, order) => sum + (Number(order.unrealized) || 0), 0);
+  let equity = (state && Number.isFinite(state.equity)) ? state.equity : null;
+  if (equity == null) equity = startingEquity + realizedPnl;
+
+  base.equity = round(equity, 2);
+  base.startingEquity = round(startingEquity, 2);
+  base.realizedPnl = round(realizedPnl, 2);
+  base.unrealizedPnl = round(unrealizedPnl, 2);
   base.riskPerTradePct = config.account.riskPerTradePct;
   base.dailyRiskCapPct = config.account.dailyRiskCapPct;
   base.maxRiskPips = config.risk.maxRiskPips;
   base.takeProfitR = config.risk.takeProfitR;
+
+  // Full closed list (all trades) for analytics, separate from the last-5 display list.
+  base.closedTrades = closedOrders.map(closedOf);
 
   const pairsBySymbol = Object.fromEntries(config.pairs.map((pair) => [pair.symbol, pair]));
   const pendingFull = (state.alerts || []).filter((alert) => alert.status === 'pending');
@@ -85,8 +106,10 @@ function pagesSnapshotOf(state) {
     chart: chartById.get(pending.id) || null,
   }));
 
-  const openOrders = (state.orders || []).filter((order) => order.status === 'open');
-  base.open = openOrders.map((order) => ({
+  // Open orders with the extra fields the dashboard shows (units, last price,
+  // unrealized). Kept additive so an old page still works.
+  const openOrdersFull = (state.orders || []).filter((order) => order.status === 'open');
+  base.open = openOrdersFull.map((order) => ({
     pair: order.symbol,
     direction: order.side,
     entry: order.entryPrice,
@@ -102,6 +125,8 @@ function pagesSnapshotOf(state) {
   return base;
 }
 
+// Writes docs/snapshot.json so GitHub Pages can serve the full dashboard. Safe
+// to call on any host: it only writes inside the repo's docs/ folder.
 function writePagesSnapshot(state = null) {
   try {
     const current = state || readJson(monitor.MONITOR_STATE_FILE, null);
@@ -115,6 +140,9 @@ function writePagesSnapshot(state = null) {
   }
 }
 
+// The secret comes from the environment when the monitor runs on a host that
+// has no data directory (a GitHub runner), and from the file otherwise. The
+// promise settles when the push is done or has failed; nothing throws.
 function pushSnapshot(state = null) {
   try {
     const current = state || readJson(monitor.MONITOR_STATE_FILE, null);
