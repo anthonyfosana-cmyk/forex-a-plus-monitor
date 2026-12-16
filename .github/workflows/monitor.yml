@@ -1,1 +1,35 @@
-PLACEHOLDER_WORKFLOW
+name: Forex A+ monitor
+
+on:
+  schedule:
+    # Every 15 minutes, all day, every day (UTC).
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run one monitor tick
+        env:
+          MONITOR_PUSH_SECRET: ${{ secrets.MONITOR_PUSH_SECRET }}
+          MONITOR_SNAPSHOT_URL: ${{ secrets.MONITOR_SNAPSHOT_URL }}
+        run: node src/monitorTick.js
+      - name: Commit state and snapshot
+        run: |
+          git config user.name 'forex-monitor-bot'
+          git config user.email 'forex-monitor-bot@users.noreply.github.com'
+          git add data/monitor-state.json data/monitor-journal.jsonl docs/snapshot.json
+          git diff --cached --quiet || git commit -m 'monitor tick $(date -u +%Y-%m-%dT%H:%M:%SZ)'
+          git push
