@@ -83,3 +83,4 @@
 {"ts":"2026-12-16T04:03:45.308Z","type":"setup.skipped","symbol":"USD/CAD","barTime":"2026-12-16T03:45:00.000Z","barDate":"2026-12-16","price":1.4438,"trend":"long","fired":false,"reason":"levels touched (ema) but no setup completed"}
 {"ts":"2026-12-16T04:03:45.309Z","type":"setup.skipped","symbol":"AUD/USD","barTime":"2026-12-16T03:45:00.000Z","barDate":"2026-12-16","price":0.64292,"trend":"short","fired":false,"reason":"levels touched (session, round, swing, ema) but no setup completed"}
 {"ts":"2026-12-16T04:03:45.309Z","type":"setup.skipped","symbol":"NZD/USD","barTime":"2026-12-16T03:45:00.000Z","barDate":"2026-12-16","price":0.53505,"trend":"short","fired":false,"reason":"levels touched (session, swing, ema, ema) but no setup completed"}
+{"ts":"2026-12-16T04:06:34.476Z","type":"alert.rejected","alertId":"c82e8846-49c5-4a55-bced-d16ea4b7b638","symbol":"USD/CHF","direction":"long","reason":"rejected by the owner"}
