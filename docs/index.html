@@ -1,207 +1,469 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forex A+ Monitor</title>
 <style>
-  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#3b82f6; --amber:#f59e0b; }
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-  h1 { margin:0; font-size:20px; }
-  .meta { color:var(--muted); font-size:13px; }
-  main { padding:20px; max-width:1200px; margin:0 auto; }
-  .grid { display:grid; gap:16px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
-  .card h2 { margin:0 0 12px; font-size:15px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; }
-  .rule { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:10px; }
-  .rule .k { color:var(--muted); font-size:12px; }
-  .rule .v { font-size:18px; font-weight:600; margin-top:4px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { padding:8px 6px; text-align:left; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-weight:500; }
-  .pos { color:var(--green); } .neg { color:var(--red); }
-  .chart { width:100%; height:260px; }
-  .setup { margin-bottom:20px; }
-  .setup-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
-  .setup-head .title { font-weight:600; font-size:16px; }
-  .setup-head .sub { color:var(--muted); font-size:13px; }
-  .fallback { color:var(--muted); font-style:italic; padding:12px; border:1px dashed var(--border); border-radius:8px; }
-  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#0f172a; border:1px solid var(--border); }
-  .err { color:var(--red); }
-  button { background:var(--blue); color:#fff; border:0; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
-  button:disabled { opacity:.5; cursor:default; }
-  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  .muted { color:var(--muted); }
+  body { margin: 0; padding: 20px; background: #0e1116; color: #e6e9ef; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 26px 0 10px; color: #9aa4b2; font-weight: 600; letter-spacing: .02em; }
+  .sub { color: #8b95a5; font-size: 13px; }
+  .card { background: #161b22; border: 1px solid #242b35; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; overflow-x: auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline; }
+  .pair { font-size: 17px; font-weight: 700; }
+  .dir-long { color: #3fb950; }
+  .dir-short { color: #f85149; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #21262d; color: #c9d1d9; }
+  .tag.win { background: #12361f; color: #3fb950; }
+  .tag.loss { background: #3a1517; color: #f85149; }
+  .k { color: #8b95a5; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .v { font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
+  .level { margin-top: 10px; color: #c9d1d9; font-size: 13px; }
+  .level li { margin: 2px 0; }
+  .note { color: #8b95a5; font-size: 13px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #242b35; font-variant-numeric: tabular-nums; }
+  th { color: #8b95a5; font-size: 12px; font-weight: 600; }
+  .empty { color: #8b95a5; font-size: 14px; }
+  .stale { color: #d29922; }
+  .fresh { color: #3fb950; }
+  .chart-wrap { margin: 10px 0 10px; border: 1px solid #242b35; border-radius: 10px; background: #0a1119; padding: 9px 10px 8px; max-width: 100%; overflow: hidden; }
+  .chart-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 6px; font-size: 11.5px; }
+  .chart-head b { font-size: 12px; color: #d7e2ee; }
+  .chart-head .hint { font-size: 10px; color: #8b95a5; }
+  .chart-note { font-family: ui-monospace, monospace; font-size: 11px; color: #d29922; padding: 4px 0; }
+  svg.setup-chart { display: block; width: 100%; height: auto; overflow: visible; }
+  svg.setup-chart text { fill: #8593a6; font-size: 7.6px; font-family: ui-monospace, monospace; }
+  .chart-reasons { margin: 7px 0 0; padding-left: 15px; font-size: 10.6px; color: #8b95a5; }
+  .risk-line { font-family: ui-monospace, monospace; font-size: 12px; color: #c9d1d9; margin: 4px 0; }
 </style>
 </head>
 <body>
-<header>
+<div class="wrap">
   <h1>Forex A+ Monitor</h1>
-  <div class="meta" id="meta">loading…</div>
-</header>
-<main>
-  <section class="card" id="rulesCard">
-    <h2>Risk rules</h2>
-    <div class="rules" id="rules"></div>
-  </section>
+  <div class="sub" id="status">Loading...</div>
 
-  <section class="card" style="margin-top:16px;">
-    <h2>Pending setups</h2>
-    <div id="pending"></div>
-  </section>
+  <h2>Capital</h2>
+  <div class="card" id="capital"></div>
 
-  <section class="card" style="margin-top:16px;">
-    <h2>Open trades</h2>
-    <div id="open"></div>
-  </section>
+  <h2>Risk rules</h2>
+  <div class="card" id="risk"></div>
 
-  <section class="card" style="margin-top:16px;">
-    <h2>Closed trades</h2>
-    <div id="closed"></div>
-  </section>
+  <h2>Open trade</h2>
+  <div id="open"></div>
 
-  <section class="card" style="margin-top:16px;">
-    <h2>Simple list (fallback)</h2>
-    <div id="simple"></div>
-  </section>
-</main>
+  <h2>Pending alerts</h2>
+  <div id="pending"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <h2>Closed paper trades</h2>
+  <div class="card" id="closed"></div>
+
+  <h2>Progress analytics</h2>
+  <div class="card" id="analytics"></div>
+</div>
+
 <script>
-const $ = (id) => document.getElementById(id);
-
-function fmt(n, d = 2) { return n == null ? '—' : Number(n).toFixed(d); }
-function fmtPips(n) { return n == null ? '—' : (n > 0 ? '+' : '') + Number(n).toFixed(1); }
-
-async function loadSnapshot() {
-  const res = await fetch('./snapshot.json', { cache: 'no-store' });
-  if (!res.ok) throw new Error('snapshot.json not found');
-  return res.json();
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
 }
-
-function renderRules(s) {
-  const rules = [
-    ['Risk per trade', (s.riskPerTradePct != null ? s.riskPerTradePct : 0.25) + '%'],
-    ['Daily risk cap', (s.dailyRiskCapPct != null ? s.dailyRiskCapPct : 0.5) + '%'],
-    ['Max risk (pips)', s.maxRiskPips != null ? s.maxRiskPips : 15],
-    ['Take profit (R)', s.takeProfitR != null ? s.takeProfitR : 2],
-    ['Open trades', (s.open || []).length],
-    ['Closed trades', s.closedCount != null ? s.closedCount : (s.closed || []).length],
-    ['Wins', s.wins != null ? s.wins : '—'],
-    ['Losses', s.losses != null ? s.losses : '—'],
-  ];
-  $('rules').innerHTML = rules.map(([k, v]) => `<div class="rule"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+function pips(a, b) { return Math.abs(a - b); }
+function fmt(n, d) { return n == null ? '-' : Number(n).toFixed(d == null ? 5 : d); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function when(iso) {
+  if (!iso) return '-';
+  return new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
+function dirClass(d) { return d === 'long' ? 'dir-long' : 'dir-short'; }
+function money(n) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
-function renderOpen(s) {
-  const rows = s.open || [];
-  if (!rows.length) { $('open').innerHTML = '<span class="muted">No open trades.</span>'; return; }
-  let html = '<table><thead><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>Stop</th><th>Target</th><th>Opened</th><th>Units</th><th>Last</th><th>Unreal.</th><th>Risk USD</th></tr></thead><tbody>';
-  for (const o of rows) {
-    html += `<tr><td>${o.pair}</td><td>${o.direction}</td><td>${fmt(o.entry,5)}</td><td>${fmt(o.stop,5)}</td><td>${fmt(o.takeProfit,5)}</td><td>${o.openedAt || '—'}</td><td>${o.units != null ? o.units : '—'}</td><td>${fmt(o.lastPrice,5)}</td><td class="${(o.unrealized||0)>=0?'pos':'neg'}">${fmt(o.unrealized,2)}</td><td>${fmt(o.riskUsd,2)}</td></tr>`;
+function setupChart(d) {
+  if (!d || !d.available) {
+    return '<div class="chart-note">' + esc((d && d.note) || 'Candle data is not available, so the chart is skipped.') + '</div>';
   }
-  html += '</tbody></table>';
-  $('open').innerHTML = html;
-}
-
-function renderClosed(s) {
-  const rows = s.closed || [];
-  if (!rows.length) { $('closed').innerHTML = '<span class="muted">No closed trades.</span>'; return; }
-  let html = '<table><thead><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>Exit</th><th>Reason</th><th>Result</th><th>Pips</th><th>R</th><th>PnL</th></tr></thead><tbody>';
-  for (const c of rows) {
-    const cls = c.result === 'win' ? 'pos' : (c.result === 'loss' ? 'neg' : '');
-    html += `<tr><td>${c.pair}</td><td>${c.direction}</td><td>${fmt(c.entry,5)}</td><td>${fmt(c.exitPrice,5)}</td><td>${c.exitReason || '—'}</td><td class="${cls}">${c.result || '—'}</td><td class="${cls}">${fmtPips(c.pips)}</td><td>${c.rMultiple != null ? Number(c.rMultiple).toFixed(2) : '—'}</td><td class="${cls}">${fmt(c.netPnl,2)}</td></tr>`;
-  }
-  html += '</tbody></table>';
-  $('closed').innerHTML = html;
-}
-
-function setupChart(container, chart) {
-  if (!chart || !chart.bars || !chart.bars.length) return false;
-  if (typeof LightweightCharts === 'undefined') return false;
-  const c = LightweightCharts.createChart(container, {
-    width: container.clientWidth || 600,
-    height: 260,
-    layout: { background: { color: '#0f172a' }, textColor: '#94a3b8' },
-    grid: { vertLines: { color: '#1e293b' }, horzLines: { color: '#1e293b' } },
-    rightPriceScale: { borderColor: '#334155' },
-    timeScale: { borderColor: '#334155', timeVisible: true },
+  const W = 340, H = 198, pad = { l: 6, r: 80, t: 12, b: 18 };
+  const bars = d.bars;
+  const n = bars.length;
+  const prices = [];
+  bars.forEach((b) => prices.push(b.h, b.l));
+  [d.entry, d.stop, d.takeProfit, d.level.price].concat((d.ema || []).map((p) => p.v)).forEach((v) => {
+    if (Number.isFinite(v)) prices.push(v);
   });
-  const series = c.addCandlestickSeries({ upColor:'#22c55e', downColor:'#ef4444', borderUpColor:'#22c55e', borderDownColor:'#ef4444', wickUpColor:'#22c55e', wickDownColor:'#ef4444' });
-  series.setData(chart.bars.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close })));
-  const priceLines = [];
-  const addLine = (price, color, title) => {
-    if (price == null) return;
-    series.createPriceLine({ price, color, lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title });
-  };
-  addLine(chart.keyLevel, '#f59e0b', 'key level');
-  addLine(chart.pullback, '#a78bfa', 'pullback');
-  addLine(chart.entry, '#3b82f6', 'entry');
-  addLine(chart.stop, '#ef4444', 'stop');
-  addLine(chart.target, '#22c55e', 'target');
-  if (chart.confirmationCandle) {
-    const cc = chart.confirmationCandle;
-    // highlight confirmation candle via a marker
-    try { series.setMarkers([{ time: cc.time, position: cc.close >= cc.open ? 'belowBar' : 'aboveBar', color: '#f59e0b', shape: 'arrowUp', text: 'conf' }]); } catch (e) {}
-  }
-  const ro = new ResizeObserver(() => { c.applyOptions({ width: container.clientWidth }); });
-  ro.observe(container);
-  return true;
-}
+  let min = Math.min(...prices), max = Math.max(...prices);
+  if (!(max > min)) { max += 0.001; min -= 0.001; }
+  const span = max - min;
+  min -= span * 0.08;
+  max += span * 0.08;
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const step = plotW / n;
+  const cx = (i) => pad.l + step * (i + 0.5);
+  const y = (v) => pad.t + (1 - (v - min) / (max - min)) * plotH;
+  const bw = Math.max(2.5, Math.min(9, step * 0.62));
+  const fmtv = (v) => Number(v).toFixed(d.decimals);
+  const risk = Number(d.riskPips) || 0;
+  const reward = d.pip ? Math.abs(d.takeProfit - d.entry) / d.pip : risk * 2;
 
-function renderPending(s) {
-  const rows = s.pending || [];
-  if (!rows.length) { $('pending').innerHTML = '<span class="muted">No pending setups.</span>'; return; }
-  let html = '';
-  for (const p of rows) {
-    html += `<div class="setup"><div class="setup-head"><div class="title">${p.pair} ${p.direction}</div><div class="sub">entry ${fmt(p.entry,5)} · stop ${fmt(p.stop,5)} · target ${fmt(p.takeProfit,5)} · risk ${p.riskPips != null ? p.riskPips : '—'} pips · level ${p.level || '—'}</div></div>`;
-    html += `<div class="chart" id="chart-${p.id}"></div>`;
-    if (p.reasons && p.reasons.length) html += `<div class="muted" style="margin-top:6px;font-size:12px;">${p.reasons.join(' · ')}</div>`;
-    html += '</div>';
+  let grid = '';
+  for (let i = 1; i <= 3; i += 1) {
+    const value = min + ((max - min) * i) / 4;
+    const gy = y(value);
+    grid += '<line x1="' + pad.l + '" y1="' + gy.toFixed(1) + '" x2="' + (W - pad.r).toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#18222e" stroke-width="1" />' +
+      '<text x="' + (W - pad.r + 4) + '" y="' + (gy + 2.6).toFixed(1) + '">' + fmtv(value) + '</text>';
   }
-  $('pending').innerHTML = html;
-  // render charts after DOM insertion
-  for (const p of rows) {
-    const container = document.getElementById('chart-' + p.id);
-    if (!container) continue;
-    const ok = setupChart(container, p.chart);
-    if (!ok) {
-      container.outerHTML = `<div class="fallback">Chart data not available for ${p.pair}. Showing setup levels only.</div>`;
+
+  const hline = (value, color, label, dash) => {
+    if (!Number.isFinite(value)) return '';
+    const gy = y(value);
+    return '<line x1="' + pad.l + '" y1="' + gy.toFixed(1) + '" x2="' + (W - pad.r).toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="' + color + '" stroke-width="1" ' + (dash ? 'stroke-dasharray="' + dash + '"' : '') + ' />' +
+      '<text x="' + (W - pad.r + 4) + '" y="' + (gy + 2.6).toFixed(1) + '" style="fill:' + color + '">' + esc(label) + '</text>';
+  };
+
+  let candles = '';
+  bars.forEach((b, i) => {
+    const up = b.c >= b.o;
+    const color = up ? '#34d399' : '#f87171';
+    const x = cx(i);
+    const bodyTop = y(Math.max(b.o, b.c));
+    const bodyH = Math.max(1, y(Math.min(b.o, b.c)) - bodyTop);
+    candles += '<line x1="' + x.toFixed(1) + '" y1="' + y(b.h).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y(b.l).toFixed(1) + '" stroke="' + color + '" stroke-width="1" />' +
+      '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + bodyTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bodyH.toFixed(1) + '" fill="' + color + '" />';
+  });
+
+  let emaPath = '';
+  if (d.ema && d.ema.length > 1) {
+    const byTime = new Map(bars.map((b, i) => [b.t, i]));
+    const pts = d.ema.map((p) => [byTime.get(p.t), y(p.v)]).filter((p) => p[0] != null);
+    if (pts.length > 1) {
+      emaPath = '<path d="' + pts.map((p, k) => (k ? 'L' : 'M') + cx(p[0]).toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" fill="none" stroke="#60a5fa" stroke-width="1.2" />';
     }
   }
-}
 
-function renderSimple(s) {
-  const lines = [];
-  lines.push(`Updated: ${s.updatedAt || '—'}`);
-  lines.push(`Last check: ${s.lastCheckAt || '—'}`);
-  lines.push(`Pending: ${(s.pending||[]).length}`);
-  lines.push(`Open: ${(s.open||[]).length}`);
-  lines.push(`Closed: ${s.closedCount != null ? s.closedCount : (s.closed||[]).length}`);
-  for (const p of (s.pending||[])) lines.push(`  - ${p.pair} ${p.direction} entry ${p.entry} stop ${p.stop} tp ${p.takeProfit}`);
-  for (const o of (s.open||[])) lines.push(`  - OPEN ${o.pair} ${o.direction} entry ${o.entry}`);
-  for (const c of (s.closed||[])) lines.push(`  - CLOSED ${c.pair} ${c.direction} ${c.result} ${c.pips}pips`);
-  $('simple').innerHTML = '<pre style="margin:0;white-space:pre-wrap;font-size:13px;">' + lines.join('\n') + '</pre>';
-}
-
-async function main() {
-  try {
-    const s = await loadSnapshot();
-    $('meta').textContent = `Updated ${s.updatedAt || '—'} · last check ${s.lastCheckAt || '—'}`;
-    renderRules(s);
-    renderPending(s);
-    renderOpen(s);
-    renderClosed(s);
-    renderSimple(s);
-  } catch (e) {
-    $('meta').innerHTML = `<span class="err">${e.message}</span>`;
-    $('simple').innerHTML = '<span class="err">Could not load snapshot.json.</span>';
+  let marks = '';
+  const cIdx = d.markers && d.markers.confirmation ? bars.findIndex((b) => b.t === d.markers.confirmation) : -1;
+  const pIdx = d.markers && d.markers.point ? bars.findIndex((b) => b.t === d.markers.point) : -1;
+  const sameBar = cIdx >= 0 && cIdx === pIdx;
+  if (cIdx >= 0) {
+    const x = cx(cIdx);
+    const top = y(bars[cIdx].h) - 2;
+    const bottom = y(bars[cIdx].l) + 2;
+    marks += '<rect x="' + (x - bw / 2 - 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + (bw + 4).toFixed(1) + '" height="' + (bottom - top).toFixed(1) + '" fill="none" stroke="#2dd4bf" stroke-width="1" />';
+    if (!sameBar) {
+      marks += '<text x="' + x.toFixed(1) + '" y="' + (top - 3).toFixed(1) + '" text-anchor="middle" style="fill:#2dd4bf">confirm</text>';
+    }
   }
+  if (pIdx >= 0) {
+    const x = cx(pIdx);
+    const long = d.direction === 'long';
+    const base = long ? y(bars[pIdx].l) + 4 : y(bars[pIdx].h) - 4;
+    const tip = long ? base + 7 : base - 7;
+    const text = (d.markers && d.markers.pointLabel) || 'pullback';
+    const labelY = Math.max(8, long ? tip + 8 : tip - 3);
+    marks += '<polygon points="' + x.toFixed(1) + ',' + tip.toFixed(1) + ' ' + (x - 3.5).toFixed(1) + ',' + base.toFixed(1) + ' ' + (x + 3.5).toFixed(1) + ',' + base.toFixed(1) + '" fill="#fbbf24" />' +
+      '<text x="' + x.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" style="fill:#fbbf24">' + esc(text) + '</text>';
+  }
+
+  const firstLabel = bars[0].t.slice(5, 16).replace('T', ' ');
+  const lastLabel = bars[n - 1].t.slice(11, 16);
+  const label = d.pair + ' ' + d.direction + ' ' + d.pattern + ' on ' + d.interval + '. Key level ' + fmtv(d.level.price) + ', entry ' + fmtv(d.entry) + ', stop ' + fmtv(d.stop) + ' ' + risk + ' pips away, take profit ' + fmtv(d.takeProfit) + '.';
+
+  return '<div class="chart-wrap">' +
+    '<div class="chart-head">' +
+      '<span class="tag ' + (d.direction === 'long' ? 'win' : 'loss') + '">' + esc(d.direction.toUpperCase()) + '</span>' +
+      ' <b>' + esc(d.pair) + '</b>' +
+      ' <span class="hint">' + esc(d.interval) + ' · last ' + n + ' candles · outlined candle = confirmation' + (sameBar ? ' (the pullback candle)' : '') + ' · entry ' + fmtv(d.entry) + ' · stop ' + fmtv(d.stop) + ' (' + risk + ' pips) · target ' + fmtv(d.takeProfit) + ' · key level ' + esc(d.level.label) + '</span>' +
+    '</div>' +
+    '<svg class="setup-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' +
+      grid +
+      hline(d.level.price, '#94a3b8', 'key ' + fmtv(d.level.price), '2 3') +
+      hline(d.takeProfit, '#34d399', 'TP ' + fmtv(d.takeProfit) + ' ' + reward.toFixed(1) + 'p', '4 3') +
+      hline(d.entry, '#2dd4bf', 'E ' + fmtv(d.entry)) +
+      hline(d.stop, '#f87171', 'SL ' + fmtv(d.stop) + ' ' + risk + 'p') +
+      candles +
+      emaPath +
+      marks +
+      '<text x="' + pad.l + '" y="' + (H - 4) + '">' + esc(firstLabel) + '</text>' +
+      '<text x="' + (W - pad.r).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(lastLabel) + ' UTC</text>' +
+      '<text x="' + pad.l + '" y="' + (pad.t - 3) + '" style="fill:#60a5fa">H1 EMA' + (d.emaPeriod || '') + ' (trend)</text>' +
+    '</svg>' +
+    '<ul class="chart-reasons">' + (d.reasons || []).map((reason) => '<li>' + esc(reason) + '</li>').join('') + '</ul>' +
+  '</div>';
 }
-main();
+
+fetch('./snapshot.json?v=' + Date.now(), { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(render)
+  .catch(err => {
+    document.getElementById('status').textContent = 'Could not load the snapshot: ' + err.message;
+  });
+
+function render(d) {
+  const ageMin = d.lastCheckAt ? (Date.now() - new Date(d.lastCheckAt).getTime()) / 60000 : null;
+  const st = document.getElementById('status');
+  st.textContent = '';
+  st.appendChild(el('span', ageMin != null && ageMin <= 20 ? 'fresh' : 'stale',
+    ageMin == null ? 'No check yet' : 'Last check ' + Math.round(ageMin) + ' min ago'));
+  st.appendChild(document.createTextNode('  |  ' + (d.wins || 0) + 'W ' + (d.losses || 0) + 'L of ' + (d.closedCount || 0) + ' closed'));
+
+  // Capital summary strip
+  const capitalBox = document.getElementById('capital');
+  capitalBox.textContent = '';
+  const equity = Number(d.equity != null ? d.equity : 0);
+  const startEq = Number(d.startingEquity != null ? d.startingEquity : 100000);
+  const totalPnl = equity - startEq;
+  const totalPnlPct = startEq ? (totalPnl / startEq) * 100 : 0;
+  const realized = Number(d.realizedPnl != null ? d.realizedPnl : 0);
+  const unrealized = Number(d.unrealizedPnl != null ? d.unrealizedPnl : 0);
+  const capGrid = el('div', 'grid');
+  const capCell = (k, v, cls) => {
+    const cell = el('div');
+    cell.appendChild(el('div', 'k', k));
+    const val = el('div', 'v' + (cls ? ' ' + cls : ''), v);
+    cell.appendChild(val);
+    return cell;
+  };
+  capGrid.appendChild(capCell('Total capital', '$' + money(equity)));
+  capGrid.appendChild(capCell('Starting capital', '$' + money(startEq)));
+  capGrid.appendChild(capCell('Total PnL', (totalPnl >= 0 ? '+$' : '-$') + money(Math.abs(totalPnl)) + ' (' + totalPnlPct.toFixed(2) + '%)', totalPnl >= 0 ? 'dir-long' : 'dir-short'));
+  capGrid.appendChild(capCell('Realized PnL', (realized >= 0 ? '+$' : '-$') + money(Math.abs(realized)), realized >= 0 ? 'dir-long' : 'dir-short'));
+  capGrid.appendChild(capCell('Unrealized PnL', (unrealized >= 0 ? '+$' : '-$') + money(Math.abs(unrealized)), unrealized >= 0 ? 'dir-long' : 'dir-short'));
+  capitalBox.appendChild(capGrid);
+
+  // Risk rules
+  const riskPct = d.riskPerTradePct != null ? d.riskPerTradePct : 0.25;
+  const dailyCap = d.dailyRiskCapPct != null ? d.dailyRiskCapPct : 0.5;
+  const maxRiskPips = d.maxRiskPips != null ? d.maxRiskPips : 15;
+  const tpR = d.takeProfitR != null ? d.takeProfitR : 2;
+  const riskBox = document.getElementById('risk');
+  riskBox.textContent = '';
+  riskBox.appendChild(el('div', 'risk-line', 'Risk per trade: ' + riskPct + '% of equity'));
+  riskBox.appendChild(el('div', 'risk-line', 'Daily risk cap: ' + dailyCap + '% of equity per day'));
+  riskBox.appendChild(el('div', 'risk-line', 'Stop cap: ' + maxRiskPips + ' pips max'));
+  riskBox.appendChild(el('div', 'risk-line', 'Target: ' + tpR + 'R'));
+
+  // Open trade
+  const openBox = document.getElementById('open');
+  openBox.textContent = '';
+  if (!d.open || !d.open.length) {
+    openBox.appendChild(el('div', 'empty', 'No open trade.'));
+  } else {
+    d.open.forEach(o => {
+      const c = el('div', 'card');
+      const r = el('div', 'row');
+      r.appendChild(el('span', 'pair', o.pair));
+      r.appendChild(el('span', dirClass(o.direction), o.direction.toUpperCase()));
+      r.appendChild(el('span', 'tag', 'OPEN since ' + when(o.openedAt)));
+      c.appendChild(r);
+      const g = el('div', 'grid');
+      [['Entry', fmt(o.entry, 5)], ['Stop', fmt(o.stop, 5)], ['Target', fmt(o.takeProfit, 5)],
+       ['Risk', pips(o.entry, o.stop).toFixed(1) + ' pips']].forEach(([k, v]) => {
+        const cell = el('div');
+        cell.appendChild(el('div', 'k', k));
+        cell.appendChild(el('div', 'v', v));
+        g.appendChild(cell);
+      });
+      if (o.units != null) {
+        const cell = el('div');
+        cell.appendChild(el('div', 'k', 'Units'));
+        cell.appendChild(el('div', 'v', Number(o.units).toLocaleString('en-US')));
+        g.appendChild(cell);
+      }
+      if (o.unrealized != null) {
+        const cell = el('div');
+        cell.appendChild(el('div', 'k', 'Unrealized'));
+        cell.appendChild(el('div', 'v', (o.unrealized >= 0 ? '+$' : '-$') + Math.abs(o.unrealized).toFixed(2)));
+        g.appendChild(cell);
+      }
+      c.appendChild(g);
+      openBox.appendChild(c);
+    });
+  }
+
+  // Pending alerts
+  const pendBox = document.getElementById('pending');
+  pendBox.textContent = '';
+  if (!d.pending || !d.pending.length) {
+    pendBox.appendChild(el('div', 'empty', 'No pending alerts.'));
+  } else {
+    d.pending.forEach(a => {
+      const c = el('div', 'card');
+      const r = el('div', 'row');
+      r.appendChild(el('span', 'pair', a.pair));
+      r.appendChild(el('span', dirClass(a.direction), a.direction.toUpperCase()));
+      r.appendChild(el('span', 'tag', pips(a.entry, a.stop).toFixed(1) + ' pips risk'));
+      c.appendChild(r);
+
+      // Chart when available; otherwise fall back to the simple list.
+      if (a.chart && a.chart.available) {
+        const host = el('div');
+        host.innerHTML = setupChart(a.chart);
+        c.appendChild(host);
+      } else {
+        const g = el('div', 'grid');
+        [['Entry', fmt(a.entry, 5)], ['Stop', fmt(a.stop, 5)], ['Target', fmt(a.takeProfit, 5)],
+         ['Risk', (a.riskPips != null ? a.riskPips : pips(a.entry, a.stop)).toFixed(1) + ' pips']].forEach(([k, v]) => {
+          const cell = el('div');
+          cell.appendChild(el('div', 'k', k));
+          cell.appendChild(el('div', 'v', v));
+          g.appendChild(cell);
+        });
+        c.appendChild(g);
+        if (a.chart && a.chart.note) c.appendChild(el('div', 'chart-note', a.chart.note));
+      }
+
+      if (a.level) c.appendChild(el('div', 'level', 'Key level: ' + a.level));
+      if (a.reasons && a.reasons.length) {
+        const ul = el('ul', 'level');
+        a.reasons.forEach(x => ul.appendChild(el('li', null, typeof x === 'string' ? x : JSON.stringify(x))));
+        c.appendChild(ul);
+      }
+      c.appendChild(el('div', 'note', 'To approve or reject, tell Buffy in chat with the pair, for example: approve ' + a.pair));
+      pendBox.appendChild(c);
+    });
+  }
+
+  // Closed trades
+  const clBox = document.getElementById('closed');
+  clBox.textContent = '';
+  if (!d.closed || !d.closed.length) {
+    clBox.appendChild(el('div', 'empty', 'No closed trades yet.'));
+  } else {
+    const t = el('table');
+    const head = el('tr');
+    ['Pair', 'Side', 'Entry', 'Exit', 'Result', 'Pips', 'R', 'Closed'].forEach(h => head.appendChild(el('th', null, h)));
+    t.appendChild(head);
+    d.closed.slice().reverse().forEach(o => {
+      const tr = el('tr');
+      tr.appendChild(el('td', 'pair', o.pair));
+      tr.appendChild(el('td', dirClass(o.direction), o.direction));
+      tr.appendChild(el('td', null, fmt(o.entry, 5)));
+      tr.appendChild(el('td', null, fmt(o.exitPrice, 5)));
+      const res = el('td');
+      res.appendChild(el('span', 'tag ' + (o.result || ''), (o.result || o.exitReason || '-') + ' (' + (o.exitReason || '') + ')'));
+      tr.appendChild(res);
+      tr.appendChild(el('td', null, o.pips == null ? '-' : Number(o.pips).toFixed(1)));
+      tr.appendChild(el('td', null, o.rMultiple == null ? '-' : Number(o.rMultiple).toFixed(2) + 'R'));
+      tr.appendChild(el('td', null, when(o.exitAt)));
+      t.appendChild(tr);
+    });
+    clBox.appendChild(t);
+  }
+
+  // Progress analytics
+  const analyticsBox = document.getElementById('analytics');
+  analyticsBox.textContent = '';
+  const trades = ((d.closedTrades && d.closedTrades.length) ? d.closedTrades : (d.closed || [])).slice().sort((a, b) => new Date(a.exitAt) - new Date(b.exitAt));
+  const tCount = trades.length;
+  const wins = trades.filter((t) => t.result === 'win' || Number(t.netPnl) > 0).length;
+  const losses = trades.filter((t) => t.result === 'loss' || Number(t.netPnl) < 0).length;
+  const winRate = tCount ? (wins / tCount) * 100 : 0;
+  const totalR = trades.reduce((s, t) => s + (Number(t.rMultiple) || 0), 0);
+  const avgR = tCount ? totalR / tCount : 0;
+  let best = null, worst = null;
+  trades.forEach((t) => {
+    const v = Number(t.netPnl) || 0;
+    if (!best || v > Number(best.netPnl)) best = t;
+    if (!worst || v < Number(worst.netPnl)) worst = t;
+  });
+  const grossWins = trades.filter((t) => Number(t.netPnl) > 0).reduce((s, t) => s + (Number(t.netPnl) || 0), 0);
+  const grossLosses = Math.abs(trades.filter((t) => Number(t.netPnl) < 0).reduce((s, t) => s + (Number(t.netPnl) || 0), 0));
+  const profitFactor = grossLosses > 0 ? (grossWins / grossLosses) : 'n/a';
+
+  // Equity curve starting from starting capital
+  const curve = [startEq];
+  trades.forEach((t) => curve.push(curve[curve.length - 1] + (Number(t.netPnl) || 0)));
+  let peakRun = curve[0] || 0;
+  let maxDdAbs = 0;
+  let maxDdPct = 0;
+  curve.forEach((v) => {
+    if (v > peakRun) peakRun = v;
+    const dd = peakRun - v;
+    if (dd > maxDdAbs) { maxDdAbs = dd; maxDdPct = peakRun > 0 ? (dd / peakRun) * 100 : 0; }
+  });
+
+  // Current streak
+  let streakType = null, streakCount = 0;
+  for (let i = trades.length - 1; i >= 0; i -= 1) {
+    const win = trades[i].result === 'win' || Number(trades[i].netPnl) > 0;
+    const type = win ? 'win' : 'loss';
+    if (streakType === null) { streakType = type; streakCount = 1; }
+    else if (type === streakType) { streakCount += 1; }
+    else break;
+  }
+
+  // Consistency by UTC exit day
+  const byDay = {};
+  trades.forEach((t) => {
+    const day = String(t.exitAt || '').slice(0, 10);
+    if (!day) return;
+    byDay[day] = (byDay[day] || 0) + (Number(t.netPnl) || 0);
+  });
+  const tradingDays = Object.keys(byDay).length;
+  const greenDays = Object.keys(byDay).filter((day) => byDay[day] > 0).length;
+  const consistency = tradingDays ? (greenDays / tradingDays) * 100 : null;
+
+  const g = el('div', 'grid');
+  const cell = (k, v) => { const c = el('div'); c.appendChild(el('div', 'k', k)); c.appendChild(el('div', 'v', v)); return c; };
+  g.appendChild(cell('Closed trades', String(tCount)));
+  g.appendChild(cell('Wins', String(wins)));
+  g.appendChild(cell('Losses', String(losses)));
+  g.appendChild(cell('Win rate', winRate.toFixed(1) + '%'));
+  g.appendChild(cell('Average R', avgR.toFixed(2) + 'R'));
+  g.appendChild(cell('Total R', totalR.toFixed(2) + 'R'));
+  g.appendChild(cell('Best trade', best ? best.pair + ' +$' + money(Math.abs(Number(best.netPnl))) : '-'));
+  g.appendChild(cell('Worst trade', worst ? worst.pair + ' ' + (Number(worst.netPnl) >= 0 ? '+$' : '-$') + money(Math.abs(Number(worst.netPnl))) : '-'));
+  g.appendChild(cell('Profit factor', typeof profitFactor === 'number' ? profitFactor.toFixed(2) : profitFactor));
+  g.appendChild(cell('Max drawdown', '$' + money(maxDdAbs) + ' (' + maxDdPct.toFixed(2) + '%)'));
+  g.appendChild(cell('Current streak', streakCount ? streakCount + ' ' + streakType + (streakCount > 1 ? 's' : '') : '-'));
+  analyticsBox.appendChild(g);
+
+  // Consistency score
+  const consLine = el('div', 'risk-line', 'Consistency %: ' + (consistency == null ? 'n/a' : consistency.toFixed(1) + '%') + '  (' + greenDays + ' green days of ' + tradingDays + ' trading days)');
+  analyticsBox.appendChild(consLine);
+  analyticsBox.appendChild(el('div', 'note', 'Consistency % = the share of trading days that closed green (day PnL above zero) out of all days that had at least one closed trade. Grouped by exit date (UTC).'));
+
+  // Equity curve chart
+  const chartWrap = el('div', 'chart-wrap');
+  const W = 600, H = 180, pad = { l: 40, r: 12, t: 12, b: 24 };
+  const vals = curve;
+  let min = Math.min(...vals), max = Math.max(...vals);
+  if (!(max > min)) { max += 1; min -= 1; }
+  const span = max - min;
+  min -= span * 0.05; max += span * 0.05;
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const x = (i) => pad.l + (plotW * i) / Math.max(1, vals.length - 1);
+  const y = (v) => pad.t + (1 - (v - min) / (max - min)) * plotH;
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="auto" role="img" aria-label="Equity curve">';
+  // grid
+  for (let i = 0; i <= 4; i += 1) {
+    const v = min + ((max - min) * i) / 4;
+    const gy = y(v);
+    svg += '<line x1="' + pad.l + '" y1="' + gy.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + gy.toFixed(1) + '" stroke="#18222e" stroke-width="1" />';
+    svg += '<text x="4" y="' + (gy + 3).toFixed(1) + '" style="fill:#8593a6;font-size:9px">' + money(v) + '</text>';
+  }
+  // line
+  const pts = vals.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+  svg += '<polyline points="' + pts + '" fill="none" stroke="#2dd4bf" stroke-width="2" />';
+  // dots
+  vals.forEach((v, i) => {
+    svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="#2dd4bf" />';
+  });
+  svg += '<text x="' + pad.l + '" y="' + (H - 6) + '" style="fill:#8593a6;font-size:9px">start</text>';
+  svg += '<text x="' + (W - pad.r) + '" y="' + (H - 6) + '" text-anchor="end" style="fill:#8593a6;font-size:9px">now</text>';
+  svg += '</svg>';
+  const host = el('div');
+  host.innerHTML = svg;
+  chartWrap.appendChild(host);
+  analyticsBox.appendChild(chartWrap);
+}
 </script>
 </body>
 </html>
