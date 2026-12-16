@@ -1,1 +1,90 @@
-{"updatedAt":"2026-12-16T00:00:00.000Z","lastCheckAt":"2026-12-16T00:00:00.000Z","open":[],"closedCount":0,"wins":0,"losses":0,"closed":[],"pending":[{"id":"alert-1","pair":"EUR/USD","direction":"long","entry":1.0850,"stop":1.0835,"takeProfit":1.0880,"riskPips":15,"level":"H1 support","reasons":["pullback to key level","confirmation candle"],"chart":{"bars":[{"time":1700000000,"open":1.0840,"high":1.0860,"low":1.0830,"close":1.0855},{"time":1700000900,"open":1.0855,"high":1.0870,"low":1.0850,"close":1.0865},{"time":1700001800,"open":1.0865,"high":1.0875,"low":1.0860,"close":1.0870}],"keyLevel":1.0840,"pullback":1.0845,"entry":1.0850,"stop":1.0835,"target":1.0880,"confirmationCandle":{"time":1700001800,"open":1.0865,"high":1.0875,"low":1.0860,"close":1.0870}}},{"id":"alert-2","pair":"GBP/USD","direction":"short","entry":1.2700,"stop":1.2715,"takeProfit":1.2670,"riskPips":15,"level":"H1 resistance","reasons":["rejection at resistance"],"chart":{"bars":[{"time":1700000000,"open":1.2710,"high":1.2720,"low":1.2695,"close":1.2705},{"time":1700000900,"open":1.2705,"high":1.2715,"low":1.2690,"close":1.2698},{"time":1700001800,"open":1.2698,"high":1.2705,"low":1.2685,"close":1.2692}],"keyLevel":1.2710,"pullback":1.2705,"entry":1.2700,"stop":1.2715,"target":1.2670,"confirmationCandle":{"time":1700001800,"open":1.2698,"high":1.2705,"low":1.2685,"close":1.2692}}}],"approvedCount":0,"ordersCount":0,"riskPerTradePct":0.25,"dailyRiskCapPct":0.5,"maxRiskPips":15,"takeProfitR":2}
+{
+ "updatedAt": "2026-12-16T16:52:37.040Z",
+ "lastCheckAt": "2026-12-16T16:40:42.557Z",
+ "open": [
+  {
+   "pair": "NZD/USD",
+   "direction": "short",
+   "entry": 0.53339,
+   "stop": 0.53438,
+   "takeProfit": 0.53142,
+   "openedAt": "2026-12-16T14:50:56.534Z",
+   "units": 1101000,
+   "lastPrice": 0.5316886305809021,
+   "unrealized": 1873.21,
+   "riskUsd": 1089.74
+  }
+ ],
+ "closedCount": 5,
+ "wins": 5,
+ "losses": 0,
+ "closed": [
+  {
+   "pair": "GBP/USD",
+   "direction": "short",
+   "entry": 1.29166,
+   "exitPrice": 1.29069,
+   "exitAt": "2026-12-14T02:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 9.7,
+   "rMultiple": 1.84,
+   "netPnl": 1837.85
+  },
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64379,
+   "exitPrice": 0.64301,
+   "exitAt": "2026-12-16T00:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 7.8,
+   "rMultiple": 1.8,
+   "netPnl": 1830.5
+  },
+  {
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 161.807,
+   "exitPrice": 161.947,
+   "exitAt": "2026-12-16T03:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 14,
+   "rMultiple": 1.9,
+   "netPnl": 1967.73
+  },
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64313,
+   "exitPrice": 0.64211,
+   "exitAt": "2026-12-16T05:45:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 10.2,
+   "rMultiple": 1.84,
+   "netPnl": 1939.22
+  },
+  {
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 162.039,
+   "exitPrice": 162.165,
+   "exitAt": "2026-12-16T08:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 12.6,
+   "rMultiple": 1.37,
+   "netPnl": 1469.84
+  }
+ ],
+ "pending": [],
+ "approvedCount": 6,
+ "ordersCount": 6,
+ "riskPerTradePct": 0.25,
+ "dailyRiskCapPct": 0.5,
+ "maxRiskPips": 15,
+ "takeProfitR": 2
+}
