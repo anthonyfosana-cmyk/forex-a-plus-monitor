@@ -1013,9 +1013,9 @@
         "risk 5.1 pips, within the 15 pip limit",
         "target 2R at 0.64211"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-16T04:31:53.709Z",
+      "orderId": "68efaf96-8030-4a9a-a913-1762fd4fb734"
     }
   ],
   "orders": [
@@ -1098,16 +1098,33 @@
       "netPnl": 1967.73,
       "rMultiple": 1.9,
       "closedAt": "2026-12-16T03:23:25.860Z"
+    },
+    {
+      "id": "68efaf96-8030-4a9a-a913-1762fd4fb734",
+      "alertId": "24517ef2-d716-49bf-84d8-f2e092e906b1",
+      "symbol": "AUD/USD",
+      "quote": "USD",
+      "side": "short",
+      "units": 2063000,
+      "entryPrice": 0.64313,
+      "stop": 0.64364,
+      "takeProfit": 0.64211,
+      "riskPips": 5.1,
+      "riskUsd": 1055.93,
+      "openedAt": "2026-12-16T04:31:53.709Z",
+      "status": "open",
+      "lastPrice": 0.64313,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 319,
     "alerts": 27,
-    "approved": 3,
+    "approved": 4,
     "rejected": 1,
     "expired": 19,
     "suppressed": 16,
-    "orders": 3,
+    "orders": 4,
     "closed": 3,
     "cleared": 3
   }

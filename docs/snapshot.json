@@ -1,7 +1,16 @@
 {
- "updatedAt": "2026-12-16T04:30:17.812Z",
+ "updatedAt": "2026-12-16T04:31:53.943Z",
  "lastCheckAt": "2026-12-16T04:30:17.443Z",
- "open": [],
+ "open": [
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64313,
+   "stop": 0.64364,
+   "takeProfit": 0.64211,
+   "openedAt": "2026-12-16T04:31:53.709Z"
+  }
+ ],
  "closedCount": 3,
  "wins": 3,
  "losses": 0,
@@ -43,26 +52,7 @@
    "netPnl": 1967.73
   }
  ],
- "pending": [
-  {
-   "id": "24517ef2-d716-49bf-84d8-f2e092e906b1",
-   "pair": "AUD/USD",
-   "direction": "short",
-   "entry": 0.64313,
-   "stop": 0.64364,
-   "takeProfit": 0.64211,
-   "riskPips": 5.1,
-   "level": "EMA50 0.64354",
-   "reasons": [
-    "H1 trend down: EMA50 0.64611 < EMA200 0.65333, falling",
-    "pullback to EMA50 0.64354, 4.1 pips away, held on the close",
-    "confirmation: close_back (body 83%, close at 0% of range)",
-    "stop 5.1 pips above ema level",
-    "risk 5.1 pips, within the 15 pip limit",
-    "target 2R at 0.64211"
-   ]
-  }
- ],
- "approvedCount": 3,
- "ordersCount": 3
+ "pending": [],
+ "approvedCount": 4,
+ "ordersCount": 4
 }
