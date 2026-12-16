@@ -1,0 +1,25 @@
+name: Fix index base64
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode if needed
+        run: |
+          if head -c 20 docs/index.html | grep -q '^PCFkb2N0eXBl'; then
+            base64 -d docs/index.html > docs/index.html.new
+            mv docs/index.html.new docs/index.html
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add docs/index.html
+            git commit -m "Decode docs/index.html from base64" || true
+            git push
+          else
+            echo "Already decoded"
+          fi
