@@ -1,0 +1,56 @@
+{
+ "updatedAt": "2026-12-16T02:37:23.063Z",
+ "lastCheckAt": "2026-12-16T02:37:22.461Z",
+ "open": [],
+ "closedCount": 2,
+ "wins": 2,
+ "losses": 0,
+ "closed": [
+  {
+   "pair": "GBP/USD",
+   "direction": "short",
+   "entry": 1.29166,
+   "exitPrice": 1.29069,
+   "exitAt": "2026-12-14T02:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 9.7,
+   "rMultiple": 1.84,
+   "netPnl": 1837.85
+  },
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64379,
+   "exitPrice": 0.64301,
+   "exitAt": "2026-12-16T00:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 7.8,
+   "rMultiple": 1.8,
+   "netPnl": 1830.5
+  }
+ ],
+ "pending": [
+  {
+   "id": "7a24a011-1fab-4b07-8653-5fc867f4ee2f",
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 161.807,
+   "stop": 161.737,
+   "takeProfit": 161.947,
+   "riskPips": 7,
+   "level": "EMA50 161.800",
+   "reasons": [
+    "H1 trend up: EMA50 161.73591 > EMA200 161.18482, rising",
+    "BRC: broke EMA50 161.800 at 00:30Z, retested and held",
+    "confirmation: close_back (body 67%, close at 75% of range)",
+    "stop 7.0 pips below ema level",
+    "risk 7.0 pips, within the 15 pip limit",
+    "target 2R at 161.947"
+   ]
+  }
+ ],
+ "approvedCount": 2,
+ "ordersCount": 2
+}
