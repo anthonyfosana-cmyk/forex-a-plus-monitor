@@ -412,6 +412,29 @@ function approveAlert({ state, alertId, price, config, now = new Date(), log = w
     return { ok: false, code: 409, error: 'size below the minimum lot for this account' };
   }
 
+  // Daily risk cap: total risk placed today may not exceed the configured % of equity.
+  const dailyCapPct = config.account.dailyRiskCapPct;
+  if (Number.isFinite(dailyCapPct)) {
+    const today = isoDate(now);
+    const usedToday = (state.orders || [])
+      .filter((order) => String(order.openedAt || '').slice(0, 10) === today)
+      .reduce((sum, order) => sum + (Number(order.riskUsd) || 0), 0);
+    if (usedToday + sizing.riskUsd > state.equity * (dailyCapPct / 100) + 1e-9) {
+      log('alert.approve_rejected', {
+        alertId: alert.id,
+        symbol: alert.pair,
+        reason: 'daily risk cap reached',
+        usedToday: round(usedToday, 2),
+        capPct: dailyCapPct,
+      });
+      return {
+        ok: false,
+        code: 409,
+        error: `daily risk cap of ${dailyCapPct}% of equity reached (${round(usedToday, 2)} used today)`,
+      };
+    }
+  }
+
   const order = {
     id: uuid(),
     alertId: alert.id,
@@ -513,6 +536,8 @@ function monitorSnapshot(state, config) {
     pairs: config.pairs.map((pair) => ({ symbol: pair.symbol, pip: pair.pip, decimals: pair.decimals, spreadPips: pair.spreadPips })),
     maxRiskPips: config.risk.maxRiskPips,
     takeProfitR: config.risk.takeProfitR,
+    riskPerTradePct: config.account.riskPerTradePct,
+    dailyRiskCapPct: config.account.dailyRiskCapPct,
   };
 }
 
