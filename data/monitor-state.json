@@ -6,69 +6,69 @@
   "cash": 103668.35,
   "equity": 103668.35,
   "peakEquity": 103668.35,
-  "lastCheckAt": "2026-12-16T01:13:43.399Z",
+  "lastCheckAt": "2026-12-16T01:31:08.064Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-16T00:45:00.000Z",
-    "GBP/USD": "2026-12-16T00:45:00.000Z",
-    "USD/JPY": "2026-12-16T00:45:00.000Z",
-    "USD/CHF": "2026-12-16T00:45:00.000Z",
-    "USD/CAD": "2026-12-16T00:45:00.000Z",
-    "AUD/USD": "2026-12-16T00:45:00.000Z",
-    "NZD/USD": "2026-12-16T00:45:00.000Z"
+    "EUR/USD": "2026-12-16T01:15:00.000Z",
+    "GBP/USD": "2026-12-16T01:15:00.000Z",
+    "USD/JPY": "2026-12-16T01:15:00.000Z",
+    "USD/CHF": "2026-12-16T01:15:00.000Z",
+    "USD/CAD": "2026-12-16T01:15:00.000Z",
+    "AUD/USD": "2026-12-16T01:15:00.000Z",
+    "NZD/USD": "2026-12-16T01:15:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 1.07631,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 1.07643,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 1.07640, EMA200 1.08161, slope 0.00014"
     },
     "GBP/USD": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 1.28391,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 1.28363,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, round, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 161.783,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 161.697,
       "trend": "long",
       "fired": false,
-      "reason": "EMA200 161.737 touched, but no confirmation candle (close 161.783)"
+      "reason": "swing low 161.661 touched, but no confirmation candle (close 161.697)"
     },
     "USD/CHF": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 0.86767,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 0.8676,
       "trend": "long",
       "fired": false,
-      "reason": "EMA50 0.86759 touched, but no confirmation candle (close 0.86767)"
+      "reason": "EMA50 0.86758 touched, but no confirmation candle (close 0.86760)"
     },
     "USD/CAD": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 1.44202,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 1.44222,
       "trend": "long",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "EMA50 1.44171 touched, but no confirmation candle (close 1.44222)"
     },
     "AUD/USD": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 0.6435,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 0.64309,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-16T01:13:43.399Z",
-      "barTime": "2026-12-16T00:45:00.000Z",
-      "price": 0.53576,
+      "at": "2026-12-16T01:31:08.064Z",
+      "barTime": "2026-12-16T01:15:00.000Z",
+      "price": 0.53608,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 0.53628, EMA200 0.53902, slope 0.00003"
@@ -970,7 +970,7 @@
     }
   ],
   "counts": {
-    "checks": 249,
+    "checks": 256,
     "alerts": 24,
     "approved": 2,
     "rejected": 0,
