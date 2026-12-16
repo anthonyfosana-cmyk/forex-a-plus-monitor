@@ -1,1 +1,207 @@
-PLACEHOLDER_INDEX
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex A+ Monitor</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#3b82f6; --amber:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:20px; }
+  .meta { color:var(--muted); font-size:13px; }
+  main { padding:20px; max-width:1200px; margin:0 auto; }
+  .grid { display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card h2 { margin:0 0 12px; font-size:15px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; }
+  .rule { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:10px; }
+  .rule .k { color:var(--muted); font-size:12px; }
+  .rule .v { font-size:18px; font-weight:600; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:8px 6px; text-align:left; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:500; }
+  .pos { color:var(--green); } .neg { color:var(--red); }
+  .chart { width:100%; height:260px; }
+  .setup { margin-bottom:20px; }
+  .setup-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
+  .setup-head .title { font-weight:600; font-size:16px; }
+  .setup-head .sub { color:var(--muted); font-size:13px; }
+  .fallback { color:var(--muted); font-style:italic; padding:12px; border:1px dashed var(--border); border-radius:8px; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#0f172a; border:1px solid var(--border); }
+  .err { color:var(--red); }
+  button { background:var(--blue); color:#fff; border:0; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Forex A+ Monitor</h1>
+  <div class="meta" id="meta">loading…</div>
+</header>
+<main>
+  <section class="card" id="rulesCard">
+    <h2>Risk rules</h2>
+    <div class="rules" id="rules"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <h2>Pending setups</h2>
+    <div id="pending"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <h2>Open trades</h2>
+    <div id="open"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <h2>Closed trades</h2>
+    <div id="closed"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <h2>Simple list (fallback)</h2>
+    <div id="simple"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+function fmt(n, d = 2) { return n == null ? '—' : Number(n).toFixed(d); }
+function fmtPips(n) { return n == null ? '—' : (n > 0 ? '+' : '') + Number(n).toFixed(1); }
+
+async function loadSnapshot() {
+  const res = await fetch('./snapshot.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('snapshot.json not found');
+  return res.json();
+}
+
+function renderRules(s) {
+  const rules = [
+    ['Risk per trade', (s.riskPerTradePct != null ? s.riskPerTradePct : 0.25) + '%'],
+    ['Daily risk cap', (s.dailyRiskCapPct != null ? s.dailyRiskCapPct : 0.5) + '%'],
+    ['Max risk (pips)', s.maxRiskPips != null ? s.maxRiskPips : 15],
+    ['Take profit (R)', s.takeProfitR != null ? s.takeProfitR : 2],
+    ['Open trades', (s.open || []).length],
+    ['Closed trades', s.closedCount != null ? s.closedCount : (s.closed || []).length],
+    ['Wins', s.wins != null ? s.wins : '—'],
+    ['Losses', s.losses != null ? s.losses : '—'],
+  ];
+  $('rules').innerHTML = rules.map(([k, v]) => `<div class="rule"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+}
+
+function renderOpen(s) {
+  const rows = s.open || [];
+  if (!rows.length) { $('open').innerHTML = '<span class="muted">No open trades.</span>'; return; }
+  let html = '<table><thead><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>Stop</th><th>Target</th><th>Opened</th><th>Units</th><th>Last</th><th>Unreal.</th><th>Risk USD</th></tr></thead><tbody>';
+  for (const o of rows) {
+    html += `<tr><td>${o.pair}</td><td>${o.direction}</td><td>${fmt(o.entry,5)}</td><td>${fmt(o.stop,5)}</td><td>${fmt(o.takeProfit,5)}</td><td>${o.openedAt || '—'}</td><td>${o.units != null ? o.units : '—'}</td><td>${fmt(o.lastPrice,5)}</td><td class="${(o.unrealized||0)>=0?'pos':'neg'}">${fmt(o.unrealized,2)}</td><td>${fmt(o.riskUsd,2)}</td></tr>`;
+  }
+  html += '</tbody></table>';
+  $('open').innerHTML = html;
+}
+
+function renderClosed(s) {
+  const rows = s.closed || [];
+  if (!rows.length) { $('closed').innerHTML = '<span class="muted">No closed trades.</span>'; return; }
+  let html = '<table><thead><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>Exit</th><th>Reason</th><th>Result</th><th>Pips</th><th>R</th><th>PnL</th></tr></thead><tbody>';
+  for (const c of rows) {
+    const cls = c.result === 'win' ? 'pos' : (c.result === 'loss' ? 'neg' : '');
+    html += `<tr><td>${c.pair}</td><td>${c.direction}</td><td>${fmt(c.entry,5)}</td><td>${fmt(c.exitPrice,5)}</td><td>${c.exitReason || '—'}</td><td class="${cls}">${c.result || '—'}</td><td class="${cls}">${fmtPips(c.pips)}</td><td>${c.rMultiple != null ? Number(c.rMultiple).toFixed(2) : '—'}</td><td class="${cls}">${fmt(c.netPnl,2)}</td></tr>`;
+  }
+  html += '</tbody></table>';
+  $('closed').innerHTML = html;
+}
+
+function setupChart(container, chart) {
+  if (!chart || !chart.bars || !chart.bars.length) return false;
+  if (typeof LightweightCharts === 'undefined') return false;
+  const c = LightweightCharts.createChart(container, {
+    width: container.clientWidth || 600,
+    height: 260,
+    layout: { background: { color: '#0f172a' }, textColor: '#94a3b8' },
+    grid: { vertLines: { color: '#1e293b' }, horzLines: { color: '#1e293b' } },
+    rightPriceScale: { borderColor: '#334155' },
+    timeScale: { borderColor: '#334155', timeVisible: true },
+  });
+  const series = c.addCandlestickSeries({ upColor:'#22c55e', downColor:'#ef4444', borderUpColor:'#22c55e', borderDownColor:'#ef4444', wickUpColor:'#22c55e', wickDownColor:'#ef4444' });
+  series.setData(chart.bars.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close })));
+  const priceLines = [];
+  const addLine = (price, color, title) => {
+    if (price == null) return;
+    series.createPriceLine({ price, color, lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title });
+  };
+  addLine(chart.keyLevel, '#f59e0b', 'key level');
+  addLine(chart.pullback, '#a78bfa', 'pullback');
+  addLine(chart.entry, '#3b82f6', 'entry');
+  addLine(chart.stop, '#ef4444', 'stop');
+  addLine(chart.target, '#22c55e', 'target');
+  if (chart.confirmationCandle) {
+    const cc = chart.confirmationCandle;
+    // highlight confirmation candle via a marker
+    try { series.setMarkers([{ time: cc.time, position: cc.close >= cc.open ? 'belowBar' : 'aboveBar', color: '#f59e0b', shape: 'arrowUp', text: 'conf' }]); } catch (e) {}
+  }
+  const ro = new ResizeObserver(() => { c.applyOptions({ width: container.clientWidth }); });
+  ro.observe(container);
+  return true;
+}
+
+function renderPending(s) {
+  const rows = s.pending || [];
+  if (!rows.length) { $('pending').innerHTML = '<span class="muted">No pending setups.</span>'; return; }
+  let html = '';
+  for (const p of rows) {
+    html += `<div class="setup"><div class="setup-head"><div class="title">${p.pair} ${p.direction}</div><div class="sub">entry ${fmt(p.entry,5)} · stop ${fmt(p.stop,5)} · target ${fmt(p.takeProfit,5)} · risk ${p.riskPips != null ? p.riskPips : '—'} pips · level ${p.level || '—'}</div></div>`;
+    html += `<div class="chart" id="chart-${p.id}"></div>`;
+    if (p.reasons && p.reasons.length) html += `<div class="muted" style="margin-top:6px;font-size:12px;">${p.reasons.join(' · ')}</div>`;
+    html += '</div>';
+  }
+  $('pending').innerHTML = html;
+  // render charts after DOM insertion
+  for (const p of rows) {
+    const container = document.getElementById('chart-' + p.id);
+    if (!container) continue;
+    const ok = setupChart(container, p.chart);
+    if (!ok) {
+      container.outerHTML = `<div class="fallback">Chart data not available for ${p.pair}. Showing setup levels only.</div>`;
+    }
+  }
+}
+
+function renderSimple(s) {
+  const lines = [];
+  lines.push(`Updated: ${s.updatedAt || '—'}`);
+  lines.push(`Last check: ${s.lastCheckAt || '—'}`);
+  lines.push(`Pending: ${(s.pending||[]).length}`);
+  lines.push(`Open: ${(s.open||[]).length}`);
+  lines.push(`Closed: ${s.closedCount != null ? s.closedCount : (s.closed||[]).length}`);
+  for (const p of (s.pending||[])) lines.push(`  - ${p.pair} ${p.direction} entry ${p.entry} stop ${p.stop} tp ${p.takeProfit}`);
+  for (const o of (s.open||[])) lines.push(`  - OPEN ${o.pair} ${o.direction} entry ${o.entry}`);
+  for (const c of (s.closed||[])) lines.push(`  - CLOSED ${c.pair} ${c.direction} ${c.result} ${c.pips}pips`);
+  $('simple').innerHTML = '<pre style="margin:0;white-space:pre-wrap;font-size:13px;">' + lines.join('\n') + '</pre>';
+}
+
+async function main() {
+  try {
+    const s = await loadSnapshot();
+    $('meta').textContent = `Updated ${s.updatedAt || '—'} · last check ${s.lastCheckAt || '—'}`;
+    renderRules(s);
+    renderPending(s);
+    renderOpen(s);
+    renderClosed(s);
+    renderSimple(s);
+  } catch (e) {
+    $('meta').innerHTML = `<span class="err">${e.message}</span>`;
+    $('simple').innerHTML = '<span class="err">Could not load snapshot.json.</span>';
+  }
+}
+main();
+</script>
+</body>
+</html>
