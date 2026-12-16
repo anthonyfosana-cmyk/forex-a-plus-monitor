@@ -1,18 +1,9 @@
 {
- "updatedAt": "2026-12-16T05:49:57.305Z",
- "lastCheckAt": "2026-12-16T05:49:56.844Z",
- "open": [
-  {
-   "pair": "AUD/USD",
-   "direction": "short",
-   "entry": 0.64313,
-   "stop": 0.64364,
-   "takeProfit": 0.64211,
-   "openedAt": "2026-12-16T04:31:53.709Z"
-  }
- ],
- "closedCount": 3,
- "wins": 3,
+ "updatedAt": "2026-12-16T06:09:48.442Z",
+ "lastCheckAt": "2026-12-16T06:09:47.897Z",
+ "open": [],
+ "closedCount": 4,
+ "wins": 4,
  "losses": 0,
  "closed": [
   {
@@ -50,6 +41,18 @@
    "pips": 14,
    "rMultiple": 1.9,
    "netPnl": 1967.73
+  },
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64313,
+   "exitPrice": 0.64211,
+   "exitAt": "2026-12-16T05:45:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 10.2,
+   "rMultiple": 1.84,
+   "netPnl": 1939.22
   }
  ],
  "pending": [],
