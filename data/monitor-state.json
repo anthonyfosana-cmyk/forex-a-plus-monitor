@@ -4,71 +4,71 @@
   "startedOn": "2026-12-13",
   "startingEquity": 100000,
   "cash": 109045.14,
-  "equity": 110918.35,
+  "equity": 110793.79,
   "peakEquity": 110918.35,
-  "lastCheckAt": "2026-12-16T18:05:42.553Z",
+  "lastCheckAt": "2026-12-16T18:31:26.510Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-16T17:45:00.000Z",
-    "GBP/USD": "2026-12-16T17:45:00.000Z",
-    "USD/JPY": "2026-12-16T17:45:00.000Z",
-    "USD/CHF": "2026-12-16T17:45:00.000Z",
-    "USD/CAD": "2026-12-16T17:45:00.000Z",
-    "AUD/USD": "2026-12-16T17:45:00.000Z",
-    "NZD/USD": "2026-12-16T17:45:00.000Z"
+    "EUR/USD": "2026-12-16T18:15:00.000Z",
+    "GBP/USD": "2026-12-16T18:15:00.000Z",
+    "USD/JPY": "2026-12-16T18:15:00.000Z",
+    "USD/CHF": "2026-12-16T18:15:00.000Z",
+    "USD/CAD": "2026-12-16T18:15:00.000Z",
+    "AUD/USD": "2026-12-16T18:15:00.000Z",
+    "NZD/USD": "2026-12-16T18:15:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
       "price": 1.06689,
       "trend": "short",
       "fired": false,
       "reason": "no resistance within 25 pips of 1.06689 (levels checked: session, round, swing, ema)"
     },
     "GBP/USD": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
-      "price": 1.2735,
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
+      "price": 1.27402,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (round) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
-      "price": 162.242,
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
+      "price": 162.201,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (round, ema) but no setup completed"
     },
     "USD/CHF": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
-      "price": 0.87407,
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
+      "price": 0.87398,
       "trend": "long",
       "fired": false,
-      "reason": "no support within 25 pips of 0.87407 (levels checked: session, round, swing, ema)"
+      "reason": "levels touched (ema) but no setup completed"
     },
     "USD/CAD": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
-      "price": 1.4486,
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
+      "price": 1.44862,
       "trend": "long",
       "fired": false,
-      "reason": "no support within 25 pips of 1.44860 (levels checked: session, round, swing, ema)"
+      "reason": "no support within 25 pips of 1.44862 (levels checked: session, round, swing, ema)"
     },
     "AUD/USD": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
-      "price": 0.63812,
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
+      "price": 0.63804,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (round, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-16T18:01:14.075Z",
-      "barTime": "2026-12-16T17:45:00.000Z",
-      "price": 0.53183,
+      "at": "2026-12-16T18:31:26.510Z",
+      "barTime": "2026-12-16T18:15:00.000Z",
+      "price": 0.5318,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, swing, ema) but no setup completed"
@@ -1340,12 +1340,12 @@
       "riskUsd": 1089.74,
       "openedAt": "2026-12-16T14:50:56.534Z",
       "status": "open",
-      "lastPrice": 0.5316886305809021,
-      "unrealized": 1873.21
+      "lastPrice": 0.5318017601966858,
+      "unrealized": 1748.65
     }
   ],
   "counts": {
-    "checks": 585,
+    "checks": 592,
     "alerts": 32,
     "approved": 6,
     "rejected": 1,
