@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T19:15:37.543Z",
- "lastCheckAt": "2026-12-16T19:15:37.111Z",
+ "updatedAt": "2026-12-16T19:25:13.948Z",
+ "lastCheckAt": "2026-12-16T19:25:13.455Z",
  "open": [
   {
    "pair": "NZD/USD",
@@ -10,8 +10,8 @@
    "takeProfit": 0.53142,
    "openedAt": "2026-12-16T14:50:56.534Z",
    "units": 1101000,
-   "lastPrice": 0.5322262644767761,
-   "unrealized": 1281.27,
+   "lastPrice": 0.5321980118751526,
+   "unrealized": 1312.38,
    "riskUsd": 1089.74
   }
  ],
