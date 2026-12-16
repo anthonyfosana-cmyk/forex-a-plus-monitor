@@ -4,9 +4,9 @@
   "startedOn": "2026-12-13",
   "startingEquity": 100000,
   "cash": 109045.14,
-  "equity": 108543.32,
+  "equity": 108668.73,
   "peakEquity": 109045.14,
-  "lastCheckAt": "2026-12-16T15:01:27.592Z",
+  "lastCheckAt": "2026-12-16T15:13:24.642Z",
   "lastBarTime": {
     "EUR/USD": "2026-12-16T14:45:00.000Z",
     "GBP/USD": "2026-12-16T14:45:00.000Z",
@@ -1340,8 +1340,8 @@
       "riskUsd": 1089.74,
       "openedAt": "2026-12-16T14:50:56.534Z",
       "status": "open",
-      "lastPrice": 0.5338457822799683,
-      "unrealized": -501.82
+      "lastPrice": 0.5337318778038025,
+      "unrealized": -376.41
     }
   ],
   "counts": {
