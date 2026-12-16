@@ -6,69 +6,69 @@
   "cash": 103668.35,
   "equity": 103668.35,
   "peakEquity": 103668.35,
-  "lastCheckAt": "2026-12-16T01:31:08.064Z",
+  "lastCheckAt": "2026-12-16T01:45:47.351Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-16T01:15:00.000Z",
-    "GBP/USD": "2026-12-16T01:15:00.000Z",
-    "USD/JPY": "2026-12-16T01:15:00.000Z",
-    "USD/CHF": "2026-12-16T01:15:00.000Z",
-    "USD/CAD": "2026-12-16T01:15:00.000Z",
-    "AUD/USD": "2026-12-16T01:15:00.000Z",
-    "NZD/USD": "2026-12-16T01:15:00.000Z"
+    "EUR/USD": "2026-12-16T01:30:00.000Z",
+    "GBP/USD": "2026-12-16T01:30:00.000Z",
+    "USD/JPY": "2026-12-16T01:30:00.000Z",
+    "USD/CHF": "2026-12-16T01:30:00.000Z",
+    "USD/CAD": "2026-12-16T01:30:00.000Z",
+    "AUD/USD": "2026-12-16T01:30:00.000Z",
+    "NZD/USD": "2026-12-16T01:30:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 1.07643,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 1.07631,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 1.07640, EMA200 1.08161, slope 0.00014"
     },
     "GBP/USD": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 1.28363,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 1.28353,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, round, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 161.697,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 161.71,
       "trend": "long",
       "fired": false,
-      "reason": "swing low 161.661 touched, but no confirmation candle (close 161.697)"
+      "reason": "session low (asia) 161.682 touched, but no confirmation candle (close 161.710)"
     },
     "USD/CHF": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 0.8676,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 0.86779,
       "trend": "long",
       "fired": false,
-      "reason": "EMA50 0.86758 touched, but no confirmation candle (close 0.86760)"
+      "reason": "EMA50 0.86758 touched, but no confirmation candle (close 0.86779)"
     },
     "USD/CAD": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 1.44222,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 1.44217,
       "trend": "long",
       "fired": false,
-      "reason": "EMA50 1.44171 touched, but no confirmation candle (close 1.44222)"
+      "reason": "EMA50 1.44173 touched, but no confirmation candle (close 1.44217)"
     },
     "AUD/USD": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 0.64309,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 0.64271,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-16T01:31:08.064Z",
-      "barTime": "2026-12-16T01:15:00.000Z",
-      "price": 0.53608,
+      "at": "2026-12-16T01:45:47.351Z",
+      "barTime": "2026-12-16T01:30:00.000Z",
+      "price": 0.53582,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 0.53628, EMA200 0.53902, slope 0.00003"
@@ -909,9 +909,10 @@
         "risk 5.2 pips, within the 15 pip limit",
         "target 2R at 1.28287"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "expired",
+      "resolvedAt": "2026-12-16T01:45:47.351Z",
+      "orderId": null,
+      "reason": "no decision within 3 M15 bars of the signal"
     }
   ],
   "orders": [
@@ -970,11 +971,11 @@
     }
   ],
   "counts": {
-    "checks": 256,
+    "checks": 263,
     "alerts": 24,
     "approved": 2,
     "rejected": 0,
-    "expired": 18,
+    "expired": 19,
     "suppressed": 14,
     "orders": 2,
     "closed": 2,
