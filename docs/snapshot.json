@@ -1,7 +1,16 @@
 {
- "updatedAt": "2026-12-16T02:39:53.409Z",
+ "updatedAt": "2026-12-16T02:41:55.676Z",
  "lastCheckAt": "2026-12-16T02:39:52.830Z",
- "open": [],
+ "open": [
+  {
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 161.807,
+   "stop": 161.737,
+   "takeProfit": 161.947,
+   "openedAt": "2026-12-16T02:41:55.201Z"
+  }
+ ],
  "closedCount": 2,
  "wins": 2,
  "losses": 0,
@@ -31,26 +40,7 @@
    "netPnl": 1830.5
   }
  ],
- "pending": [
-  {
-   "id": "7a24a011-1fab-4b07-8653-5fc867f4ee2f",
-   "pair": "USD/JPY",
-   "direction": "long",
-   "entry": 161.807,
-   "stop": 161.737,
-   "takeProfit": 161.947,
-   "riskPips": 7,
-   "level": "EMA50 161.800",
-   "reasons": [
-    "H1 trend up: EMA50 161.73591 > EMA200 161.18482, rising",
-    "BRC: broke EMA50 161.800 at 00:30Z, retested and held",
-    "confirmation: close_back (body 67%, close at 75% of range)",
-    "stop 7.0 pips below ema level",
-    "risk 7.0 pips, within the 15 pip limit",
-    "target 2R at 161.947"
-   ]
-  }
- ],
- "approvedCount": 2,
- "ordersCount": 2
+ "pending": [],
+ "approvedCount": 3,
+ "ordersCount": 3
 }
