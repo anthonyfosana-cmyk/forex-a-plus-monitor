@@ -1,18 +1,9 @@
 {
- "updatedAt": "2026-12-16T08:00:37.428Z",
- "lastCheckAt": "2026-12-16T08:00:36.738Z",
- "open": [
-  {
-   "pair": "USD/JPY",
-   "direction": "long",
-   "entry": 162.039,
-   "stop": 161.952,
-   "takeProfit": 162.165,
-   "openedAt": "2026-12-16T06:46:44.722Z"
-  }
- ],
- "closedCount": 4,
- "wins": 4,
+ "updatedAt": "2026-12-16T08:27:25.521Z",
+ "lastCheckAt": "2026-12-16T08:27:25.096Z",
+ "open": [],
+ "closedCount": 5,
+ "wins": 5,
  "losses": 0,
  "closed": [
   {
@@ -62,6 +53,18 @@
    "pips": 10.2,
    "rMultiple": 1.84,
    "netPnl": 1939.22
+  },
+  {
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 162.039,
+   "exitPrice": 162.165,
+   "exitAt": "2026-12-16T08:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 12.6,
+   "rMultiple": 1.37,
+   "netPnl": 1469.84
   }
  ],
  "pending": [],
