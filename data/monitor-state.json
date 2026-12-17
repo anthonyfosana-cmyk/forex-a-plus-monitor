@@ -6,72 +6,72 @@
   "cash": 111085.22,
   "equity": 111085.22,
   "peakEquity": 111136.16,
-  "lastCheckAt": "2026-12-17T04:46:47.283Z",
+  "lastCheckAt": "2026-12-17T05:06:21.680Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-17T04:30:00.000Z",
-    "GBP/USD": "2026-12-17T04:30:00.000Z",
-    "USD/JPY": "2026-12-17T04:30:00.000Z",
-    "USD/CHF": "2026-12-17T04:30:00.000Z",
-    "USD/CAD": "2026-12-17T04:30:00.000Z",
-    "AUD/USD": "2026-12-17T04:30:00.000Z",
-    "NZD/USD": "2026-12-17T04:30:00.000Z"
+    "EUR/USD": "2026-12-17T04:45:00.000Z",
+    "GBP/USD": "2026-12-17T04:45:00.000Z",
+    "USD/JPY": "2026-12-17T04:45:00.000Z",
+    "USD/CHF": "2026-12-17T04:45:00.000Z",
+    "USD/CAD": "2026-12-17T04:45:00.000Z",
+    "AUD/USD": "2026-12-17T04:45:00.000Z",
+    "NZD/USD": "2026-12-17T04:45:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
       "price": 1.06815,
       "trend": "short",
       "fired": false,
-      "reason": "swing high 1.06849 touched, but no confirmation candle (close 1.06815)"
+      "reason": "session high (asia) 1.06860 touched, but no confirmation candle (close 1.06815)"
     },
     "GBP/USD": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
-      "price": 1.27704,
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
+      "price": 1.27698,
       "trend": "short",
-      "fired": false,
-      "reason": "levels touched (session, swing) but no setup completed"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "USD/JPY": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
-      "price": 162.102,
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
+      "price": 162.094,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "USD/CHF": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
-      "price": 0.87272,
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
+      "price": 0.87268,
       "trend": "long",
       "fired": false,
-      "reason": "EMA50 0.87241 touched, but no confirmation candle (close 0.87272)"
+      "reason": "EMA50 0.87242 touched, but no confirmation candle (close 0.87268)"
     },
     "USD/CAD": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
-      "price": 1.44639,
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
+      "price": 1.44644,
       "trend": "long",
-      "fired": false,
-      "reason": "session low (asia) 1.44580 touched, but no confirmation candle (close 1.44639)"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "AUD/USD": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
-      "price": 0.6407,
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
+      "price": 0.64045,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, swing, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-17T04:46:47.283Z",
-      "barTime": "2026-12-17T04:30:00.000Z",
-      "price": 0.53206,
+      "at": "2026-12-17T05:06:21.680Z",
+      "barTime": "2026-12-17T04:45:00.000Z",
+      "price": 0.53194,
       "trend": "short",
-      "fired": false,
-      "reason": "EMA50 0.53232 touched, but no confirmation candle (close 0.53206)"
+      "fired": true,
+      "reason": "A+ setup"
     }
   },
   "marketOpen": true,
@@ -1652,12 +1652,12 @@
     }
   ],
   "counts": {
-    "checks": 781,
+    "checks": 788,
     "alerts": 39,
     "approved": 8,
     "rejected": 1,
     "expired": 22,
-    "suppressed": 56,
+    "suppressed": 59,
     "orders": 8,
     "closed": 8,
     "cleared": 8
