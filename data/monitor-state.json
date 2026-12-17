@@ -4,74 +4,74 @@
   "startedOn": "2026-12-13",
   "startingEquity": 100000,
   "cash": 111104.01,
-  "equity": 110901.09,
+  "equity": 110833.22,
   "peakEquity": 111136.16,
-  "lastCheckAt": "2026-12-17T01:53:58.964Z",
+  "lastCheckAt": "2026-12-17T02:10:00.924Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-17T01:30:00.000Z",
-    "GBP/USD": "2026-12-17T01:30:00.000Z",
-    "USD/JPY": "2026-12-17T01:30:00.000Z",
-    "USD/CHF": "2026-12-17T01:30:00.000Z",
-    "USD/CAD": "2026-12-17T01:30:00.000Z",
-    "AUD/USD": "2026-12-17T01:30:00.000Z",
-    "NZD/USD": "2026-12-17T01:30:00.000Z"
+    "EUR/USD": "2026-12-17T01:45:00.000Z",
+    "GBP/USD": "2026-12-17T01:45:00.000Z",
+    "USD/JPY": "2026-12-17T01:45:00.000Z",
+    "USD/CHF": "2026-12-17T01:45:00.000Z",
+    "USD/CAD": "2026-12-17T01:45:00.000Z",
+    "AUD/USD": "2026-12-17T01:45:00.000Z",
+    "NZD/USD": "2026-12-17T01:45:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 1.06815,
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 1.06781,
       "trend": "short",
-      "fired": false,
-      "reason": "levels touched (session, round, ema) but no setup completed"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "GBP/USD": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 1.27678,
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 1.27642,
       "trend": "short",
-      "fired": false,
-      "reason": "levels touched (swing) but no setup completed"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "USD/JPY": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 162.066,
-      "trend": "long",
-      "fired": false,
-      "reason": "round number 162.000 touched, but no confirmation candle (close 162.066)"
-    },
-    "USD/CHF": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 0.87247,
-      "trend": "long",
-      "fired": false,
-      "reason": "session low (asia) 0.87223 touched, but no confirmation candle (close 0.87247)"
-    },
-    "USD/CAD": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 1.44738,
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 162.106,
       "trend": "long",
       "fired": true,
       "reason": "A+ setup"
     },
+    "USD/CHF": {
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 0.87267,
+      "trend": "long",
+      "fired": true,
+      "reason": "A+ setup"
+    },
+    "USD/CAD": {
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 1.4473,
+      "trend": "long",
+      "fired": false,
+      "reason": "session low (asia) 1.44670 touched, but no confirmation candle (close 1.44730)"
+    },
     "AUD/USD": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 0.64086,
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 0.64103,
       "trend": "short",
       "fired": false,
-      "reason": "session high (asia) 0.64094 touched, but no confirmation candle (close 0.64086)"
+      "reason": "levels touched (ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-17T01:53:58.964Z",
-      "barTime": "2026-12-17T01:30:00.000Z",
-      "price": 0.53163,
+      "at": "2026-12-17T02:10:00.924Z",
+      "barTime": "2026-12-17T01:45:00.000Z",
+      "price": 0.53177,
       "trend": "short",
       "fired": false,
-      "reason": "session high (asia) 0.53200 touched, but no confirmation candle (close 0.53163)"
+      "reason": "session high (asia) 0.53203 touched, but no confirmation candle (close 0.53177)"
     }
   },
   "marketOpen": true,
@@ -1436,17 +1436,17 @@
       "riskUsd": 277.17,
       "openedAt": "2026-12-17T01:31:02.907Z",
       "status": "open",
-      "lastPrice": 0.6408613324165344,
-      "unrealized": -202.92
+      "lastPrice": 0.6410256624221802,
+      "unrealized": -270.79
     }
   ],
   "counts": {
-    "checks": 711,
+    "checks": 718,
     "alerts": 34,
     "approved": 7,
     "rejected": 1,
     "expired": 22,
-    "suppressed": 46,
+    "suppressed": 50,
     "orders": 7,
     "closed": 6,
     "cleared": 4

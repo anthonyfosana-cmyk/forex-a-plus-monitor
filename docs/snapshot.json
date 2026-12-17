@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T01:53:59.567Z",
- "lastCheckAt": "2026-12-17T01:53:58.964Z",
+ "updatedAt": "2026-12-17T02:10:01.801Z",
+ "lastCheckAt": "2026-12-17T02:10:00.924Z",
  "open": [
   {
    "pair": "AUD/USD",
@@ -10,8 +10,8 @@
    "takeProfit": 0.63902,
    "openedAt": "2026-12-17T01:31:02.907Z",
    "units": 413000,
-   "lastPrice": 0.6408613324165344,
-   "unrealized": -202.92,
+   "lastPrice": 0.6410256624221802,
+   "unrealized": -270.79,
    "riskUsd": 277.17
   }
  ],
@@ -83,10 +83,10 @@
  "pending": [],
  "approvedCount": 7,
  "ordersCount": 7,
- "equity": 110901.09,
+ "equity": 110833.22,
  "startingEquity": 100000,
  "realizedPnl": 11104.01,
- "unrealizedPnl": -202.92,
+ "unrealizedPnl": -270.79,
  "riskPerTradePct": 0.25,
  "dailyRiskCapPct": 0.5,
  "maxRiskPips": 15,
