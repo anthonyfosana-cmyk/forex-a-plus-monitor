@@ -3,7 +3,8 @@
   "account": {
     "startingEquity": 100000,
     "riskPerTradePct": 0.25,
-    "dailyRiskCapPct": 0.5,
+    "dailyLossStopPct": 0.5,
+    "consistencyCapPct": 15,
     "unitStep": 1000,
     "minUnits": 1000
   },
@@ -66,7 +67,7 @@
     { "symbol": "GBP/USD", "feedSymbol": "GBPUSD=X", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 0.8 },
     { "symbol": "USD/JPY", "feedSymbol": "USDJPY=X", "pip": 0.01, "decimals": 3, "quote": "JPY", "spreadPips": 0.7 },
     { "symbol": "USD/CHF", "feedSymbol": "USDCHF=X", "pip": 0.0001, "decimals": 5, "quote": "CHF", "spreadPips": 0.9 },
-    { "symbol": "USD/CAD", "feedSymbol": "USDCAD=X", "pip": 0.0001, "decimals": 5, "quote": "CAD", "spreadPips": 0.9 },
+    { "symbol": "USD/CAD", "feedSymbol": "USDCAD=X", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 0.9 },
     { "symbol": "AUD/USD", "feedSymbol": "AUDUSD=X", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 0.8 },
     { "symbol": "NZD/USD", "feedSymbol": "NZDUSD=X", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 1.0 }
   ]
