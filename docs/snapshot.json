@@ -1,36 +1,11 @@
 {
- "updatedAt": "2026-12-17T04:27:47.267Z",
- "lastCheckAt": "2026-12-17T04:27:46.738Z",
- "open": [
-  {
-   "pair": "USD/CHF",
-   "direction": "long",
-   "entry": 0.87249,
-   "stop": 0.87211,
-   "takeProfit": 0.87298,
-   "openedAt": "2026-12-17T03:04:51.060Z",
-   "units": 635000,
-   "lastPrice": 0.8724200129508972,
-   "unrealized": -50.94,
-   "riskUsd": 276.56
-  }
- ],
- "closedCount": 7,
- "wins": 6,
+ "updatedAt": "2026-12-17T04:46:47.761Z",
+ "lastCheckAt": "2026-12-17T04:46:47.283Z",
+ "open": [],
+ "closedCount": 8,
+ "wins": 7,
  "losses": 1,
  "closed": [
-  {
-   "pair": "USD/JPY",
-   "direction": "long",
-   "entry": 161.807,
-   "exitPrice": 161.947,
-   "exitAt": "2026-12-16T03:00:00.000Z",
-   "exitReason": "take_profit",
-   "result": "win",
-   "pips": 14,
-   "rMultiple": 1.9,
-   "netPnl": 1967.73
-  },
   {
    "pair": "AUD/USD",
    "direction": "short",
@@ -78,15 +53,27 @@
    "pips": -6.7,
    "rMultiple": -1.12,
    "netPnl": -309.75
+  },
+  {
+   "pair": "USD/CHF",
+   "direction": "long",
+   "entry": 0.87249,
+   "exitPrice": 0.87298,
+   "exitAt": "2026-12-17T04:30:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 4.9,
+   "rMultiple": 1.05,
+   "netPnl": 290.96
   }
  ],
  "pending": [],
  "approvedCount": 8,
  "ordersCount": 8,
- "equity": 110743.32,
+ "equity": 111085.22,
  "startingEquity": 100000,
- "realizedPnl": 10794.26,
- "unrealizedPnl": -50.94,
+ "realizedPnl": 11085.22,
+ "unrealizedPnl": 0,
  "riskPerTradePct": 0.25,
  "dailyRiskCapPct": 0.5,
  "maxRiskPips": 15,
@@ -175,6 +162,18 @@
    "pips": -6.7,
    "rMultiple": -1.12,
    "netPnl": -309.75
+  },
+  {
+   "pair": "USD/CHF",
+   "direction": "long",
+   "entry": 0.87249,
+   "exitPrice": 0.87298,
+   "exitAt": "2026-12-17T04:30:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 4.9,
+   "rMultiple": 1.05,
+   "netPnl": 290.96
   }
  ]
 }
