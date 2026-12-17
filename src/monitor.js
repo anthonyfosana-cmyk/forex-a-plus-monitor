@@ -412,26 +412,61 @@ function approveAlert({ state, alertId, price, config, now = new Date(), log = w
     return { ok: false, code: 409, error: 'size below the minimum lot for this account' };
   }
 
-  // Daily risk cap: total risk placed today may not exceed the configured % of equity.
-  const dailyCapPct = config.account.dailyRiskCapPct;
-  if (Number.isFinite(dailyCapPct)) {
-    const today = isoDate(now);
-    const usedToday = (state.orders || [])
-      .filter((order) => String(order.openedAt || '').slice(0, 10) === today)
-      .reduce((sum, order) => sum + (Number(order.riskUsd) || 0), 0);
-    if (usedToday + sizing.riskUsd > state.equity * (dailyCapPct / 100) + 1e-9) {
+  const today = isoDate(now);
+
+  // Daily loss stop: if today's realized PnL is at or below -lossStopPct of the
+  // day's starting equity, block new approvals until midnight UTC.
+  const lossStopPct = config.account.dailyLossStopPct;
+  if (Number.isFinite(lossStopPct)) {
+    const todayRealized = (state.orders || [])
+      .filter((order) => order.status === 'closed' && String(order.exitAt || '').slice(0, 10) === today)
+      .reduce((sum, order) => sum + (Number(order.netPnl) || 0), 0);
+    const dayStartEquity = Number(state.equity) - todayRealized;
+    const threshold = - (lossStopPct / 100) * dayStartEquity;
+    if (todayRealized <= threshold + 1e-9) {
       log('alert.approve_rejected', {
         alertId: alert.id,
         symbol: alert.pair,
-        reason: 'daily risk cap reached',
-        usedToday: round(usedToday, 2),
-        capPct: dailyCapPct,
+        reason: 'daily loss stop hit',
+        todayRealized: round(todayRealized, 2),
+        lossStopPct,
       });
       return {
         ok: false,
         code: 409,
-        error: `daily risk cap of ${dailyCapPct}% of equity reached (${round(usedToday, 2)} used today)`,
+        error: `daily loss stop of ${lossStopPct}% hit; resets at midnight UTC`,
       };
+    }
+  }
+
+  // Profit side: keep trading only while the prop-firm consistency rule stays
+  // within its cap. Block once today's realized profit would put today over.
+  const consistencyCapPct = config.account.consistencyCapPct;
+  if (Number.isFinite(consistencyCapPct)) {
+    const todayRealized = (state.orders || [])
+      .filter((order) => order.status === 'closed' && String(order.exitAt || '').slice(0, 10) === today)
+      .reduce((sum, order) => sum + (Number(order.netPnl) || 0), 0);
+    const priorTotal = (state.orders || [])
+      .filter((order) => order.status === 'closed' && String(order.exitAt || '').slice(0, 10) < today)
+      .reduce((sum, order) => sum + (Number(order.netPnl) || 0), 0);
+    const CAP = consistencyCapPct / 100;
+    if (priorTotal > 0 && CAP > 0 && CAP < 1) {
+      const maxTodayProfit = (CAP / (1 - CAP)) * priorTotal;
+      if (todayRealized + 1e-9 >= maxTodayProfit) {
+        log('alert.approve_rejected', {
+          alertId: alert.id,
+          symbol: alert.pair,
+          reason: 'consistency cap would be exceeded',
+          todayRealized: round(todayRealized, 2),
+          maxTodayProfit: round(maxTodayProfit, 2),
+          consistencyCapPct,
+        });
+        return {
+          ok: false,
+          code: 409,
+          error: `consistency cap of ${consistencyCapPct}% would be exceeded (today ${round(todayRealized, 2)}, limit ${round(maxTodayProfit, 2)})`,
+        };
+      }
     }
   }
 
@@ -537,7 +572,8 @@ function monitorSnapshot(state, config) {
     maxRiskPips: config.risk.maxRiskPips,
     takeProfitR: config.risk.takeProfitR,
     riskPerTradePct: config.account.riskPerTradePct,
-    dailyRiskCapPct: config.account.dailyRiskCapPct,
+    dailyLossStopPct: config.account.dailyLossStopPct,
+    consistencyCapPct: config.account.consistencyCapPct,
   };
 }
 
