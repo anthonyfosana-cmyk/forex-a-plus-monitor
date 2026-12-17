@@ -1,36 +1,11 @@
 {
- "updatedAt": "2026-12-17T02:10:01.801Z",
- "lastCheckAt": "2026-12-17T02:10:00.924Z",
- "open": [
-  {
-   "pair": "AUD/USD",
-   "direction": "short",
-   "entry": 0.64037,
-   "stop": 0.64104,
-   "takeProfit": 0.63902,
-   "openedAt": "2026-12-17T01:31:02.907Z",
-   "units": 413000,
-   "lastPrice": 0.6410256624221802,
-   "unrealized": -270.79,
-   "riskUsd": 277.17
-  }
- ],
- "closedCount": 6,
+ "updatedAt": "2026-12-17T02:17:02.604Z",
+ "lastCheckAt": "2026-12-17T02:17:01.906Z",
+ "open": [],
+ "closedCount": 7,
  "wins": 6,
- "losses": 0,
+ "losses": 1,
  "closed": [
-  {
-   "pair": "AUD/USD",
-   "direction": "short",
-   "entry": 0.64379,
-   "exitPrice": 0.64301,
-   "exitAt": "2026-12-16T00:00:00.000Z",
-   "exitReason": "take_profit",
-   "result": "win",
-   "pips": 7.8,
-   "rMultiple": 1.8,
-   "netPnl": 1830.5
-  },
   {
    "pair": "USD/JPY",
    "direction": "long",
@@ -78,15 +53,27 @@
    "pips": 19.7,
    "rMultiple": 1.89,
    "netPnl": 2058.87
+  },
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64037,
+   "exitPrice": 0.64104,
+   "exitAt": "2026-12-17T02:00:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -6.7,
+   "rMultiple": -1.12,
+   "netPnl": -309.75
   }
  ],
  "pending": [],
  "approvedCount": 7,
  "ordersCount": 7,
- "equity": 110833.22,
+ "equity": 110794.26,
  "startingEquity": 100000,
- "realizedPnl": 11104.01,
- "unrealizedPnl": -270.79,
+ "realizedPnl": 10794.26,
+ "unrealizedPnl": 0,
  "riskPerTradePct": 0.25,
  "dailyRiskCapPct": 0.5,
  "maxRiskPips": 15,
@@ -163,6 +150,18 @@
    "pips": 19.7,
    "rMultiple": 1.89,
    "netPnl": 2058.87
+  },
+  {
+   "pair": "AUD/USD",
+   "direction": "short",
+   "entry": 0.64037,
+   "exitPrice": 0.64104,
+   "exitAt": "2026-12-17T02:00:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -6.7,
+   "rMultiple": -1.12,
+   "netPnl": -309.75
   }
  ]
 }
