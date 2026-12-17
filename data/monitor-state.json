@@ -1289,9 +1289,10 @@
         "risk 3.3 pips, within the 15 pip limit",
         "target 2R at 1.06772"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "cleared",
+      "resolvedAt": "2026-12-17T03:04:51.060Z",
+      "orderId": null,
+      "reason": "cleared: USD/CHF long was approved, and only one trade runs at a time"
     },
     {
       "id": "742af82c-d112-4ad5-981e-a49692f64ad0",
@@ -1323,9 +1324,10 @@
         "risk 3.6 pips, within the 15 pip limit",
         "target 2R at 1.27635"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "cleared",
+      "resolvedAt": "2026-12-17T03:04:51.060Z",
+      "orderId": null,
+      "reason": "cleared: USD/CHF long was approved, and only one trade runs at a time"
     },
     {
       "id": "76060bfc-3a54-46eb-8686-f027bb04be2e",
@@ -1357,9 +1359,10 @@
         "risk 7.6 pips, within the 15 pip limit",
         "target 2R at 1.44798"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "cleared",
+      "resolvedAt": "2026-12-17T03:04:51.060Z",
+      "orderId": null,
+      "reason": "cleared: USD/CHF long was approved, and only one trade runs at a time"
     },
     {
       "id": "1a774d87-38bf-4dda-b3f1-e6b2062a3607",
@@ -1391,9 +1394,9 @@
         "risk 2.9 pips, within the 15 pip limit",
         "target 2R at 0.87298"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-17T03:04:51.060Z",
+      "orderId": "a092ebc0-142b-427d-b9c2-a68d05d31cc4"
     },
     {
       "id": "c4c8e613-bb94-47a2-8f79-1fec949fe9ef",
@@ -1425,9 +1428,10 @@
         "risk 4.1 pips, within the 15 pip limit",
         "target 2R at 0.53120"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "cleared",
+      "resolvedAt": "2026-12-17T03:04:51.060Z",
+      "orderId": null,
+      "reason": "cleared: USD/CHF long was approved, and only one trade runs at a time"
     }
   ],
   "orders": [
@@ -1618,17 +1622,34 @@
       "netPnl": -309.75,
       "rMultiple": -1.12,
       "closedAt": "2026-12-17T02:17:01.914Z"
+    },
+    {
+      "id": "a092ebc0-142b-427d-b9c2-a68d05d31cc4",
+      "alertId": "1a774d87-38bf-4dda-b3f1-e6b2062a3607",
+      "symbol": "USD/CHF",
+      "quote": "CHF",
+      "side": "long",
+      "units": 635000,
+      "entryPrice": 0.87249,
+      "stop": 0.87211,
+      "takeProfit": 0.87298,
+      "riskPips": 2.9,
+      "riskUsd": 276.56,
+      "openedAt": "2026-12-17T03:04:51.060Z",
+      "status": "open",
+      "lastPrice": 0.87249,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 746,
     "alerts": 39,
-    "approved": 7,
+    "approved": 8,
     "rejected": 1,
     "expired": 22,
     "suppressed": 54,
-    "orders": 7,
+    "orders": 8,
     "closed": 7,
-    "cleared": 4
+    "cleared": 8
   }
 }
