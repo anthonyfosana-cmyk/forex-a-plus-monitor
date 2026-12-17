@@ -241,13 +241,15 @@ function render(d) {
 
   // Risk rules
   const riskPct = d.riskPerTradePct != null ? d.riskPerTradePct : 0.25;
-  const dailyCap = d.dailyRiskCapPct != null ? d.dailyRiskCapPct : 0.5;
+  const lossStopPct = d.dailyLossStopPct != null ? d.dailyLossStopPct : 0.5;
+  const consistencyCap = d.consistencyCapPct != null ? d.consistencyCapPct : 15;
   const maxRiskPips = d.maxRiskPips != null ? d.maxRiskPips : 15;
   const tpR = d.takeProfitR != null ? d.takeProfitR : 2;
   const riskBox = document.getElementById('risk');
   riskBox.textContent = '';
   riskBox.appendChild(el('div', 'risk-line', 'Risk per trade: ' + riskPct + '% of equity'));
-  riskBox.appendChild(el('div', 'risk-line', 'Daily risk cap: ' + dailyCap + '% of equity per day'));
+  riskBox.appendChild(el('div', 'risk-line', 'Daily loss stop: ' + lossStopPct + '% of the day starting equity'));
+  riskBox.appendChild(el('div', 'risk-line', 'Consistency cap: ' + consistencyCap + '% (biggest day vs total profit)'));
   riskBox.appendChild(el('div', 'risk-line', 'Stop cap: ' + maxRiskPips + ' pips max'));
   riskBox.appendChild(el('div', 'risk-line', 'Target: ' + tpR + 'R'));
 
