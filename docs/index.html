@@ -7,7 +7,7 @@
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 20px; background: #0e1116; color: #e6e9ef; font: 15px/1.45 -apple-system, "Seroe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 20px; background: #0e1116; color: #e6e9ef; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 980px; margin: 0 auto; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   h2 { font-size: 15px; margin: 26px 0 10px; color: #9aa4b2; font-weight: 600; letter-spacing: .02em; }
@@ -79,7 +79,13 @@ function fmt(n, d) { return n == null ? '-' : Number(n).toFixed(d == null ? 5 : 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function when(iso) {
   if (!iso) return '-';
-  return new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const d = new Date(new Date(iso).getTime() + 8 * 60 * 60 * 1000);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const mon = months[d.getUTCMonth()];
+  const day = d.getUTCDate();
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return mon + ' ' + day + ', ' + hh + ':' + mm + ' +8';
 }
 function dirClass(d) { return d === 'long' ? 'dir-long' : 'dir-short'; }
 function money(n) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -173,8 +179,16 @@ function setupChart(d) {
       '<text x="' + x.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" style="fill:#fbbf24">' + esc(text) + '</text>';
   }
 
-  const firstLabel = bars[0].t.slice(5, 16).replace('T', ' ');
-  const lastLabel = bars[n - 1].t.slice(11, 16);
+  const toManila = (iso, full) => {
+    const d = new Date(new Date(iso).getTime() + 8 * 60 * 60 * 1000);
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const hh = String(d.getUTCHours()).padStart(2, '0');
+    const mi = String(d.getUTCMinutes()).padStart(2, '0');
+    return full ? (mm + '-' + dd + ' ' + hh + ':' + mi) : (hh + ':' + mi);
+  };
+  const firstLabel = toManila(bars[0].t, true);
+  const lastLabel = toManila(bars[n - 1].t, false);
   const label = d.pair + ' ' + d.direction + ' ' + d.pattern + ' on ' + d.interval + '. Key level ' + fmtv(d.level.price) + ', entry ' + fmtv(d.entry) + ', stop ' + fmtv(d.stop) + ' ' + risk + ' pips away, take profit ' + fmtv(d.takeProfit) + '.';
 
   return '<div class="chart-wrap">' +
@@ -193,7 +207,7 @@ function setupChart(d) {
       emaPath +
       marks +
       '<text x="' + pad.l + '" y="' + (H - 4) + '">' + esc(firstLabel) + '</text>' +
-      '<text x="' + (W - pad.r).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(lastLabel) + ' UTC</text>' +
+      '<text x="' + (W - pad.r).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(lastLabel) + ' +8</text>' +
       '<text x="' + pad.l + '" y="' + (pad.t - 3) + '" style="fill:#60a5fa">H1 EMA' + (d.emaPeriod || '') + ' (trend)</text>' +
     '</svg>' +
     '<ul class="chart-reasons">' + (d.reasons || []).map((reason) => '<li>' + esc(reason) + '</li>').join('') + '</ul>' +
