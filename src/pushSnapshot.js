@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
-const { DATA_DIR, readJson, writeJson, ROOT, round } = require('./util');
+const { DATA_DIR, readJson, writeJson, ROOT, round, isoDate } = require('./util');
 const monitor = require('./monitor');
 const monitorConfig = require('../monitor.json');
 const chartData = require('./chartData');
@@ -89,8 +89,32 @@ function pagesSnapshotOf(state) {
   base.realizedPnl = round(realizedPnl, 2);
   base.unrealizedPnl = round(unrealizedPnl, 2);
   base.riskPerTradePct = config.account.riskPerTradePct;
-  base.dailyRiskCapPct = config.account.dailyRiskCapPct;
+  base.dailyLossStopPct = config.account.dailyLossStopPct;
+  base.consistencyCapPct = config.account.consistencyCapPct;
   base.maxRiskPips = config.risk.maxRiskPips;
+
+  // Today's realized PnL (UTC day) and remaining room on both sides.
+  const today = isoDate(new Date());
+  const todayRealized = closedOrders
+    .filter((order) => String(order.exitAt || '').slice(0, 10) === today)
+    .reduce((sum, order) => sum + (Number(order.netPnl) || 0), 0);
+  base.todayRealizedPnl = round(todayRealized, 2);
+  const dayStartEquity = equity - todayRealized;
+  const lossStopPct = (config.account.dailyLossStopPct != null ? config.account.dailyLossStopPct : 0.5);
+  const threshold = - (lossStopPct / 100) * dayStartEquity;
+  base.dailyLossStopRemaining = round(todayRealized - threshold, 2);
+  const priorTotal = closedOrders
+    .filter((order) => String(order.exitAt || '').slice(0, 10) < today)
+    .reduce((sum, order) => sum + (Number(order.netPnl) || 0), 0);
+  const capPct = (config.account.consistencyCapPct != null ? config.account.consistencyCapPct : 15) / 100;
+  if (priorTotal > 0 && capPct > 0 && capPct < 1) {
+    const maxTodayProfit = (capPct / (1 - capPct)) * priorTotal;
+    base.consistencyProfitRemaining = round(maxTodayProfit - todayRealized, 2);
+    base.consistencyMaxTodayProfit = round(maxTodayProfit, 2);
+  } else {
+    base.consistencyProfitRemaining = null;
+    base.consistencyMaxTodayProfit = null;
+  }
   base.takeProfitR = config.risk.takeProfitR;
 
   // Full closed list (all trades) for analytics, separate from the last-5 display list.
