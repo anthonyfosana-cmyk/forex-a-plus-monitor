@@ -6,69 +6,69 @@
   "cash": 111085.22,
   "equity": 111085.22,
   "peakEquity": 111136.16,
-  "lastCheckAt": "2026-12-17T11:01:17.990Z",
+  "lastCheckAt": "2026-12-17T11:31:12.114Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-17T10:45:00.000Z",
-    "GBP/USD": "2026-12-17T10:45:00.000Z",
-    "USD/JPY": "2026-12-17T10:45:00.000Z",
-    "USD/CHF": "2026-12-17T10:45:00.000Z",
-    "USD/CAD": "2026-12-17T10:45:00.000Z",
-    "AUD/USD": "2026-12-17T10:45:00.000Z",
-    "NZD/USD": "2026-12-17T10:45:00.000Z"
+    "EUR/USD": "2026-12-17T11:15:00.000Z",
+    "GBP/USD": "2026-12-17T11:15:00.000Z",
+    "USD/JPY": "2026-12-17T11:15:00.000Z",
+    "USD/CHF": "2026-12-17T11:15:00.000Z",
+    "USD/CAD": "2026-12-17T11:15:00.000Z",
+    "AUD/USD": "2026-12-17T11:15:00.000Z",
+    "NZD/USD": "2026-12-17T11:15:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 1.07055,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 1.07009,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, swing, ema) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 1.27848,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 1.27817,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 161.934,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 161.903,
       "trend": "long",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "session low (london) 161.885 touched, but no confirmation candle (close 161.903)"
     },
     "USD/CHF": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 0.86875,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 0.86909,
       "trend": "long",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, swing) but no setup completed"
     },
     "USD/CAD": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 1.44542,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 1.44517,
       "trend": "long",
       "fired": true,
       "reason": "A+ setup"
     },
     "AUD/USD": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 0.64222,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 0.64181,
       "trend": "short",
-      "fired": false,
-      "reason": "session high (london) 0.64243 touched, but no confirmation candle (close 0.64222)"
+      "fired": true,
+      "reason": "A+ setup"
     },
     "NZD/USD": {
-      "at": "2026-12-17T11:01:17.990Z",
-      "barTime": "2026-12-17T10:45:00.000Z",
-      "price": 0.53262,
+      "at": "2026-12-17T11:31:12.114Z",
+      "barTime": "2026-12-17T11:15:00.000Z",
+      "price": 0.5322,
       "trend": "short",
       "fired": true,
       "reason": "A+ setup"
@@ -1813,9 +1813,10 @@
         "risk 9.3 pips, within the 15 pip limit",
         "target 2R at 1.44719"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "expired",
+      "resolvedAt": "2026-12-17T11:31:12.114Z",
+      "orderId": null,
+      "reason": "no decision within 3 M15 bars of the signal"
     },
     {
       "id": "5490e046-fa6f-4b63-adda-590e0846f1a9",
@@ -2104,12 +2105,12 @@
     }
   ],
   "counts": {
-    "checks": 907,
+    "checks": 914,
     "alerts": 52,
     "approved": 8,
     "rejected": 1,
-    "expired": 32,
-    "suppressed": 74,
+    "expired": 33,
+    "suppressed": 77,
     "orders": 8,
     "closed": 8,
     "cleared": 8
