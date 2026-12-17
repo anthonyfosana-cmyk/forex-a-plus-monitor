@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T00:08:50.654Z",
- "lastCheckAt": "2026-12-17T00:08:49.931Z",
+ "updatedAt": "2026-12-17T00:15:03.630Z",
+ "lastCheckAt": "2026-12-17T00:15:03.116Z",
  "open": [
   {
    "pair": "NZD/USD",
@@ -10,8 +10,8 @@
    "takeProfit": 0.53142,
    "openedAt": "2026-12-16T14:50:56.534Z",
    "units": 1101000,
-   "lastPrice": 0.5329070091247559,
-   "unrealized": 531.77,
+   "lastPrice": 0.5319432020187378,
+   "unrealized": 1592.92,
    "riskUsd": 1089.74
   }
  ],
@@ -83,10 +83,10 @@
  "pending": [],
  "approvedCount": 6,
  "ordersCount": 6,
- "equity": 109576.91,
+ "equity": 110638.06,
  "startingEquity": 100000,
  "realizedPnl": 9045.14,
- "unrealizedPnl": 531.77,
+ "unrealizedPnl": 1592.92,
  "riskPerTradePct": 0.25,
  "dailyRiskCapPct": 0.5,
  "maxRiskPips": 15,
