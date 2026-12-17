@@ -1220,9 +1220,10 @@
         "risk 10.1 pips, within the 15 pip limit",
         "target 2R at 162.291"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "cleared",
+      "resolvedAt": "2026-12-17T01:31:02.907Z",
+      "orderId": null,
+      "reason": "cleared: AUD/USD short was approved, and only one trade runs at a time"
     },
     {
       "id": "7e4aa7ef-f1e0-41a5-9bdf-07f8e6dd6e9b",
@@ -1254,9 +1255,9 @@
         "risk 6.7 pips, within the 15 pip limit",
         "target 2R at 0.63902"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-17T01:31:02.907Z",
+      "orderId": "48e2b591-67d0-48cc-9fe9-2f89abb67386"
     }
   ],
   "orders": [
@@ -1420,17 +1421,34 @@
       "netPnl": 2058.87,
       "rMultiple": 1.89,
       "closedAt": "2026-12-17T00:45:44.814Z"
+    },
+    {
+      "id": "48e2b591-67d0-48cc-9fe9-2f89abb67386",
+      "alertId": "7e4aa7ef-f1e0-41a5-9bdf-07f8e6dd6e9b",
+      "symbol": "AUD/USD",
+      "quote": "USD",
+      "side": "short",
+      "units": 413000,
+      "entryPrice": 0.64037,
+      "stop": 0.64104,
+      "takeProfit": 0.63902,
+      "riskPips": 6.7,
+      "riskUsd": 277.17,
+      "openedAt": "2026-12-17T01:31:02.907Z",
+      "status": "open",
+      "lastPrice": 0.64037,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 704,
     "alerts": 34,
-    "approved": 6,
+    "approved": 7,
     "rejected": 1,
     "expired": 22,
     "suppressed": 45,
-    "orders": 6,
+    "orders": 7,
     "closed": 6,
-    "cleared": 3
+    "cleared": 4
   }
 }
