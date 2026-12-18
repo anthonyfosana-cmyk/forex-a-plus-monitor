@@ -6,7 +6,7 @@
   "cash": 111085.22,
   "equity": 111085.22,
   "peakEquity": 111136.16,
-  "lastCheckAt": "2026-12-18T20:51:20.524Z",
+  "lastCheckAt": "2026-12-18T21:15:52.438Z",
   "lastBarTime": {
     "EUR/USD": "2026-12-18T20:30:00.000Z",
     "GBP/USD": "2026-12-18T20:30:00.000Z",
@@ -74,7 +74,7 @@
       "reason": "H1 trend is flat: EMA50 0.53483, EMA200 0.53663, slope 0.00049"
     }
   },
-  "marketOpen": true,
+  "marketOpen": false,
   "alerts": [
     {
       "id": "a0d6ed97-191e-4fc8-9002-de695fe186e1",
