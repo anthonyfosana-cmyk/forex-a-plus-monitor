@@ -1,0 +1,85 @@
+{
+  "enabled": true,
+  "account": {
+    "startingEquity": 50,
+    "currency": "USD",
+    "fixedLots": 0.01,
+    "fixedUnits": 1000,
+    "riskPerTradePct": 0.25,
+    "dailyLossStopPct": 0.5,
+    "consistencyCapPct": 15
+  },
+  "mt5": {
+    "server": "",
+    "login": "",
+    "password": "",
+    "symbolSuffix": "",
+    "path": ""
+  },
+  "execution": {
+    "mode": "safe",
+    "maxSlippagePips": 2.0
+  },
+  "feed": {
+    "interval": "15m",
+    "range": "60d",
+    "trendInterval": "60m",
+    "trendRange": "1mo",
+    "cacheTtlMinutes": 15
+  },
+  "risk": {
+    "maxRiskPips": 15,
+    "minRiskPips": 1,
+    "takeProfitR": 2,
+    "stopBufferPips": 1,
+    "maxSpreadPips": 2.0
+  },
+  "strategy": {
+    "trend": {
+      "emaFast": 50,
+      "emaSlow": 200,
+      "slopeBars": 10
+    },
+    "levels": {
+      "types": ["prior_day", "session", "round", "swing", "ema"],
+      "tolerancePips": 4,
+      "searchRangePips": 25,
+      "roundStepPips": 50,
+      "swingLookback": 40,
+      "swingFractalBars": 2,
+      "emaLevels": [50, 200]
+    },
+    "sessions": {
+      "asia": ["22:00", "07:00"],
+      "london": ["07:00", "16:00"],
+      "newyork": ["12:00", "21:00"]
+    },
+    "pullback": {
+      "maxPenetrationPips": 10,
+      "lookbackBars": 3
+    },
+    "brc": {
+      "enabled": true,
+      "retestPips": 3,
+      "maxBarsAfterBreak": 8
+    },
+    "confirmation": {
+      "types": ["close_back", "engulfing", "pin"],
+      "minBodyPct": 0.45,
+      "closeInTopPct": 0.35
+    },
+    "alert": {
+      "expiryBars": 3,
+      "cooldownBars": 12
+    }
+  },
+  "pairs": [
+    { "symbol": "EUR/USD", "feedSymbol": "EURUSD=X", "mt5Symbol": "EURUSD", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 0.6 },
+    { "symbol": "GBP/USD", "feedSymbol": "GBPUSD=X", "mt5Symbol": "GBPUSD", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 0.8 },
+    { "symbol": "USD/JPY", "feedSymbol": "USDJPY=X", "mt5Symbol": "USDJPY", "pip": 0.01, "decimals": 3, "quote": "JPY", "spreadPips": 0.7 },
+    { "symbol": "USD/CHF", "feedSymbol": "USDCHF=X", "mt5Symbol": "USDCHF", "pip": 0.0001, "decimals": 5, "quote": "CHF", "spreadPips": 0.9 },
+    { "symbol": "USD/CAD", "feedSymbol": "USDCAD=X", "mt5Symbol": "USDCAD", "pip": 0.0001, "decimals": 5, "quote": "CAD", "spreadPips": 0.9 },
+    { "symbol": "AUD/USD", "feedSymbol": "AUDUSD=X", "mt5Symbol": "AUDUSD", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 0.8 },
+    { "symbol": "NZD/USD", "feedSymbol": "NZDUSD=X", "mt5Symbol": "NZDUSD", "pip": 0.0001, "decimals": 5, "quote": "USD", "spreadPips": 1.0 }
+  ]
+}
