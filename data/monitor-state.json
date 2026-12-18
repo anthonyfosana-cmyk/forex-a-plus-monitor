@@ -6,72 +6,72 @@
   "cash": 111085.22,
   "equity": 111085.22,
   "peakEquity": 111136.16,
-  "lastCheckAt": "2026-12-18T04:01:44.951Z",
+  "lastCheckAt": "2026-12-18T04:31:27.782Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-18T03:45:00.000Z",
-    "GBP/USD": "2026-12-18T03:45:00.000Z",
-    "USD/JPY": "2026-12-18T03:45:00.000Z",
-    "USD/CHF": "2026-12-18T03:45:00.000Z",
-    "USD/CAD": "2026-12-18T03:45:00.000Z",
-    "AUD/USD": "2026-12-18T03:45:00.000Z",
-    "NZD/USD": "2026-12-18T03:45:00.000Z"
+    "EUR/USD": "2026-12-18T04:15:00.000Z",
+    "GBP/USD": "2026-12-18T04:15:00.000Z",
+    "USD/JPY": "2026-12-18T04:15:00.000Z",
+    "USD/CHF": "2026-12-18T04:15:00.000Z",
+    "USD/CAD": "2026-12-18T04:15:00.000Z",
+    "AUD/USD": "2026-12-18T04:15:00.000Z",
+    "NZD/USD": "2026-12-18T04:15:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 1.07331,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 1.07308,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.07183, EMA200 1.07730, slope 0.00070"
+      "reason": "H1 trend is flat: EMA50 1.07182, EMA200 1.07730, slope 0.00069"
     },
     "GBP/USD": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 1.27939,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 1.27921,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.27879, EMA200 1.28763, slope 0.00017"
+      "reason": "H1 trend is flat: EMA50 1.27879, EMA200 1.28762, slope 0.00016"
     },
     "USD/JPY": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 161.14,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 161.089,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 161.71331, EMA200 161.43454, slope -0.16000"
+      "reason": "H1 trend is flat: EMA50 161.71330, EMA200 161.43456, slope -0.16005"
     },
     "USD/CHF": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 0.86644,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 0.86654,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 0.86889, EMA200 0.86321, slope -0.00109"
     },
     "USD/CAD": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 1.44209,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 1.44224,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.44440, EMA200 1.43875, slope -0.00060"
+      "reason": "H1 trend is flat: EMA50 1.44440, EMA200 1.43876, slope -0.00059"
     },
     "AUD/USD": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 0.64654,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 0.64658,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.64332, EMA200 0.64896, slope 0.00106"
+      "reason": "H1 trend is flat: EMA50 0.64332, EMA200 0.64897, slope 0.00106"
     },
     "NZD/USD": {
-      "at": "2026-12-18T04:01:44.951Z",
-      "barTime": "2026-12-18T03:45:00.000Z",
-      "price": 0.53548,
+      "at": "2026-12-18T04:31:27.782Z",
+      "barTime": "2026-12-18T04:15:00.000Z",
+      "price": 0.53559,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.53394, EMA200 0.53677, slope 0.00061"
+      "reason": "H1 trend is flat: EMA50 0.53395, EMA200 0.53677, slope 0.00061"
     }
   },
   "marketOpen": true,
@@ -2352,7 +2352,7 @@
     }
   ],
   "counts": {
-    "checks": 1145,
+    "checks": 1152,
     "alerts": 59,
     "approved": 8,
     "rejected": 1,
