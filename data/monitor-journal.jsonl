@@ -1279,3 +1279,10 @@
 {"ts":"2026-12-20T22:40:16.046Z","type":"monitor.check","symbol":"NZD/USD","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 2995 min old (feed behind or market closed); not trading stale candles"}
 {"ts":"2026-12-20T22:46:52.065Z","type":"alert.rejected","alertId":"62926d1d-5912-4f52-a089-38e4adf52f8e","symbol":"GBP/USD","direction":"short","reason":"rejected by the owner"}
 {"ts":"2026-12-20T22:53:20.141Z","type":"alert.rejected","alertId":"7ae0c2f6-401d-4a51-9f68-1dd3ce61ca79","symbol":"USD/CHF","direction":"long","reason":"rejected by the owner"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"EUR/USD","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"GBP/USD","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"USD/JPY","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"USD/CHF","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"USD/CAD","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"AUD/USD","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
+{"ts":"2026-12-20T23:15:45.554Z","type":"monitor.check","symbol":"NZD/USD","barTime":"2026-12-18T20:45:00.000Z","fired":false,"reason":"last M15 bar is 3031 min old (feed behind or market closed); not trading stale candles"}
