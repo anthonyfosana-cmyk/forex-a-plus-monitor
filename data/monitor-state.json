@@ -2198,9 +2198,10 @@
         "risk 8.0 pips, within the 15 pip limit",
         "target 2R at 1.27630"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "rejected",
+      "resolvedAt": "2026-12-20T22:46:52.065Z",
+      "orderId": null,
+      "reason": "rejected by the owner"
     },
     {
       "id": "7ae0c2f6-401d-4a51-9f68-1dd3ce61ca79",
@@ -2458,7 +2459,7 @@
     "checks": 1390,
     "alerts": 62,
     "approved": 8,
-    "rejected": 1,
+    "rejected": 2,
     "expired": 43,
     "suppressed": 85,
     "orders": 8,
