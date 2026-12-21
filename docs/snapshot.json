@@ -1,36 +1,11 @@
 {
- "updatedAt": "2026-12-21T14:38:06.754Z",
- "lastCheckAt": "2026-12-21T14:33:30.000Z",
- "open": [
-  {
-   "pair": "EUR/USD",
-   "direction": "short",
-   "entry": 1.07089,
-   "stop": 1.07191,
-   "takeProfit": 1.06886,
-   "openedAt": "2026-12-21T14:38:06.070Z",
-   "units": 274000,
-   "lastPrice": 1.07089,
-   "unrealized": 0,
-   "riskUsd": 278.61
-  }
- ],
- "closedCount": 9,
+ "updatedAt": "2026-12-21T15:01:19.803Z",
+ "lastCheckAt": "2026-12-21T15:01:18.914Z",
+ "open": [],
+ "closedCount": 10,
  "wins": 8,
- "losses": 1,
+ "losses": 2,
  "closed": [
-  {
-   "pair": "USD/JPY",
-   "direction": "long",
-   "entry": 162.039,
-   "exitPrice": 162.165,
-   "exitAt": "2026-12-16T08:00:00.000Z",
-   "exitReason": "take_profit",
-   "result": "win",
-   "pips": 12.6,
-   "rMultiple": 1.37,
-   "netPnl": 1469.84
-  },
   {
    "pair": "NZD/USD",
    "direction": "short",
@@ -78,22 +53,34 @@
    "pips": 13.4,
    "rMultiple": 1.92,
    "netPnl": 532.48
+  },
+  {
+   "pair": "EUR/USD",
+   "direction": "short",
+   "entry": 1.07089,
+   "exitPrice": 1.07191,
+   "exitAt": "2026-12-21T14:45:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -10.2,
+   "rMultiple": -1.06,
+   "netPnl": -295.92
   }
  ],
  "pending": [],
  "approvedCount": 10,
  "ordersCount": 10,
- "equity": 111617.7,
+ "equity": 111321.78,
  "startingEquity": 100000,
- "realizedPnl": 11617.7,
+ "realizedPnl": 11321.78,
  "unrealizedPnl": 0,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
- "todayRealizedPnl": 532.48,
- "dailyLossStopRemaining": 1087.91,
- "consistencyProfitRemaining": 1423.74,
+ "todayRealizedPnl": 236.56,
+ "dailyLossStopRemaining": 791.99,
+ "consistencyProfitRemaining": 1719.66,
  "consistencyMaxTodayProfit": 1956.22,
  "takeProfitR": 2,
  "closedTrades": [
@@ -204,6 +191,18 @@
    "pips": 13.4,
    "rMultiple": 1.92,
    "netPnl": 532.48
+  },
+  {
+   "pair": "EUR/USD",
+   "direction": "short",
+   "entry": 1.07089,
+   "exitPrice": 1.07191,
+   "exitAt": "2026-12-21T14:45:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -10.2,
+   "rMultiple": -1.06,
+   "netPnl": -295.92
   }
  ]
 }
