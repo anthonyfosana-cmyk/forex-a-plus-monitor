@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T21:08:09.156Z",
- "lastCheckAt": "2026-12-21T21:02:44.877Z",
+ "updatedAt": "2026-12-21T21:31:33.949Z",
+ "lastCheckAt": "2026-12-21T21:31:33.486Z",
  "open": [
   {
    "pair": "USD/JPY",
@@ -10,8 +10,8 @@
    "takeProfit": 161.862,
    "openedAt": "2026-12-21T21:08:08.808Z",
    "units": 625000,
-   "lastPrice": 161.718,
-   "unrealized": 0,
+   "lastPrice": 161.68899536132812,
+   "unrealized": -112.12,
    "riskUsd": 278.27
   }
  ],
@@ -83,16 +83,16 @@
  "pending": [],
  "approvedCount": 11,
  "ordersCount": 11,
- "equity": 111321.78,
+ "equity": 111209.66,
  "startingEquity": 100000,
  "realizedPnl": 11321.78,
- "unrealizedPnl": 0,
+ "unrealizedPnl": -112.12,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
  "todayRealizedPnl": 236.56,
- "dailyLossStopRemaining": 791.99,
+ "dailyLossStopRemaining": 791.43,
  "consistencyProfitRemaining": 1719.66,
  "consistencyMaxTodayProfit": 1956.22,
  "takeProfitR": 2,
