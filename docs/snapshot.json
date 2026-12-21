@@ -1,36 +1,11 @@
 {
- "updatedAt": "2026-12-21T21:31:33.949Z",
- "lastCheckAt": "2026-12-21T21:31:33.486Z",
- "open": [
-  {
-   "pair": "USD/JPY",
-   "direction": "long",
-   "entry": 161.718,
-   "stop": 161.646,
-   "takeProfit": 161.862,
-   "openedAt": "2026-12-21T21:08:08.808Z",
-   "units": 625000,
-   "lastPrice": 161.68899536132812,
-   "unrealized": -112.12,
-   "riskUsd": 278.27
-  }
- ],
- "closedCount": 10,
+ "updatedAt": "2026-12-21T22:02:52.503Z",
+ "lastCheckAt": "2026-12-21T22:02:52.008Z",
+ "open": [],
+ "closedCount": 11,
  "wins": 8,
- "losses": 2,
+ "losses": 3,
  "closed": [
-  {
-   "pair": "NZD/USD",
-   "direction": "short",
-   "entry": 0.53339,
-   "exitPrice": 0.53142,
-   "exitAt": "2026-12-17T00:30:00.000Z",
-   "exitReason": "take_profit",
-   "result": "win",
-   "pips": 19.7,
-   "rMultiple": 1.89,
-   "netPnl": 2058.87
-  },
   {
    "pair": "AUD/USD",
    "direction": "short",
@@ -78,22 +53,34 @@
    "pips": -10.2,
    "rMultiple": -1.06,
    "netPnl": -295.92
+  },
+  {
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 161.718,
+   "exitPrice": 161.646,
+   "exitAt": "2026-12-21T21:45:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -7.2,
+   "rMultiple": -1.1,
+   "netPnl": -305.45
   }
  ],
  "pending": [],
  "approvedCount": 11,
  "ordersCount": 11,
- "equity": 111209.66,
+ "equity": 111016.33,
  "startingEquity": 100000,
- "realizedPnl": 11321.78,
- "unrealizedPnl": -112.12,
+ "realizedPnl": 11016.33,
+ "unrealizedPnl": 0,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
- "todayRealizedPnl": 236.56,
- "dailyLossStopRemaining": 791.43,
- "consistencyProfitRemaining": 1719.66,
+ "todayRealizedPnl": -68.89,
+ "dailyLossStopRemaining": 486.54,
+ "consistencyProfitRemaining": 2025.11,
  "consistencyMaxTodayProfit": 1956.22,
  "takeProfitR": 2,
  "closedTrades": [
@@ -216,6 +203,18 @@
    "pips": -10.2,
    "rMultiple": -1.06,
    "netPnl": -295.92
+  },
+  {
+   "pair": "USD/JPY",
+   "direction": "long",
+   "entry": 161.718,
+   "exitPrice": 161.646,
+   "exitAt": "2026-12-21T21:45:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -7.2,
+   "rMultiple": -1.1,
+   "netPnl": -305.45
   }
  ]
 }
