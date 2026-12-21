@@ -1,36 +1,11 @@
 {
- "updatedAt": "2026-12-21T07:46:49.712Z",
- "lastCheckAt": "2026-12-21T07:46:49.273Z",
- "open": [
-  {
-   "pair": "EUR/USD",
-   "direction": "short",
-   "entry": 1.06883,
-   "stop": 1.0695,
-   "takeProfit": 1.06749,
-   "openedAt": "2026-12-21T01:20:09.916Z",
-   "units": 416000,
-   "lastPrice": 1.0684902667999268,
-   "unrealized": 141.33,
-   "riskUsd": 277.52
-  }
- ],
- "closedCount": 8,
- "wins": 7,
+ "updatedAt": "2026-12-21T08:17:04.236Z",
+ "lastCheckAt": "2026-12-21T08:17:03.973Z",
+ "open": [],
+ "closedCount": 9,
+ "wins": 8,
  "losses": 1,
  "closed": [
-  {
-   "pair": "AUD/USD",
-   "direction": "short",
-   "entry": 0.64313,
-   "exitPrice": 0.64211,
-   "exitAt": "2026-12-16T05:45:00.000Z",
-   "exitReason": "take_profit",
-   "result": "win",
-   "pips": 10.2,
-   "rMultiple": 1.84,
-   "netPnl": 1939.22
-  },
   {
    "pair": "USD/JPY",
    "direction": "long",
@@ -78,22 +53,34 @@
    "pips": 4.9,
    "rMultiple": 1.05,
    "netPnl": 290.96
+  },
+  {
+   "pair": "EUR/USD",
+   "direction": "short",
+   "entry": 1.06883,
+   "exitPrice": 1.06749,
+   "exitAt": "2026-12-21T08:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 13.4,
+   "rMultiple": 1.92,
+   "netPnl": 532.48
   }
  ],
  "pending": [],
  "approvedCount": 9,
  "ordersCount": 9,
- "equity": 111226.55,
+ "equity": 111617.7,
  "startingEquity": 100000,
- "realizedPnl": 11085.22,
- "unrealizedPnl": 141.33,
+ "realizedPnl": 11617.7,
+ "unrealizedPnl": 0,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
- "todayRealizedPnl": 0,
- "dailyLossStopRemaining": 556.13,
- "consistencyProfitRemaining": 1956.22,
+ "todayRealizedPnl": 532.48,
+ "dailyLossStopRemaining": 1087.91,
+ "consistencyProfitRemaining": 1423.74,
  "consistencyMaxTodayProfit": 1956.22,
  "takeProfitR": 2,
  "closedTrades": [
@@ -192,6 +179,18 @@
    "pips": 4.9,
    "rMultiple": 1.05,
    "netPnl": 290.96
+  },
+  {
+   "pair": "EUR/USD",
+   "direction": "short",
+   "entry": 1.06883,
+   "exitPrice": 1.06749,
+   "exitAt": "2026-12-21T08:00:00.000Z",
+   "exitReason": "take_profit",
+   "result": "win",
+   "pips": 13.4,
+   "rMultiple": 1.92,
+   "netPnl": 532.48
   }
  ]
 }
