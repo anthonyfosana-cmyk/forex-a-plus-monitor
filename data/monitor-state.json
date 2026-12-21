@@ -6,72 +6,72 @@
   "cash": 111321.78,
   "equity": 111321.78,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-21T15:30:35.471Z",
+  "lastCheckAt": "2026-12-21T16:02:35.839Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-21T15:15:00.000Z",
-    "GBP/USD": "2026-12-21T15:15:00.000Z",
-    "USD/JPY": "2026-12-21T15:15:00.000Z",
-    "USD/CHF": "2026-12-21T15:15:00.000Z",
-    "USD/CAD": "2026-12-21T15:15:00.000Z",
-    "AUD/USD": "2026-12-21T15:15:00.000Z",
-    "NZD/USD": "2026-12-21T15:15:00.000Z"
+    "EUR/USD": "2026-12-21T15:45:00.000Z",
+    "GBP/USD": "2026-12-21T15:45:00.000Z",
+    "USD/JPY": "2026-12-21T15:45:00.000Z",
+    "USD/CHF": "2026-12-21T15:45:00.000Z",
+    "USD/CAD": "2026-12-21T15:45:00.000Z",
+    "AUD/USD": "2026-12-21T15:45:00.000Z",
+    "NZD/USD": "2026-12-21T15:45:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 1.07078,
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 1.07124,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (session, swing) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 1.27833,
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 1.27773,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
-    },
-    "USD/JPY": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 161.732,
-      "trend": "long",
       "fired": false,
       "reason": "levels touched (round, ema, ema) but no setup completed"
     },
-    "USD/CHF": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 0.86598,
+    "USD/JPY": {
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 161.698,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.86780, EMA200 0.86420, slope -0.00042"
+      "reason": "H1 trend is flat: EMA50 161.64227, EMA200 161.46297, slope -0.00047"
+    },
+    "USD/CHF": {
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 0.86578,
+      "trend": null,
+      "fired": false,
+      "reason": "H1 trend is flat: EMA50 0.86772, EMA200 0.86422, slope -0.00046"
     },
     "USD/CAD": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 1.44067,
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 1.43898,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.44238, EMA200 1.43957, slope -0.00066"
+      "reason": "H1 trend is flat: EMA50 1.44225, EMA200 1.43956, slope -0.00069"
     },
     "AUD/USD": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 0.64872,
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 0.64922,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.64653, EMA200 0.64853, slope 0.00093"
+      "reason": "H1 trend is flat: EMA50 0.64663, EMA200 0.64854, slope 0.00096"
     },
     "NZD/USD": {
-      "at": "2026-12-21T15:30:35.471Z",
-      "barTime": "2026-12-21T15:15:00.000Z",
-      "price": 0.53662,
+      "at": "2026-12-21T16:02:35.839Z",
+      "barTime": "2026-12-21T15:45:00.000Z",
+      "price": 0.537,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.53556, EMA200 0.53659, slope 0.00046"
+      "reason": "H1 trend is flat: EMA50 0.53561, EMA200 0.53659, slope 0.00048"
     }
   },
   "marketOpen": true,
@@ -2648,7 +2648,7 @@
     }
   ],
   "counts": {
-    "checks": 1614,
+    "checks": 1621,
     "alerts": 66,
     "approved": 10,
     "rejected": 4,
