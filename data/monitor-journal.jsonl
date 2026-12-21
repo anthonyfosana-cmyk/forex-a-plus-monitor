@@ -1487,3 +1487,4 @@
 {"ts":"2026-12-21T11:32:03.720Z","type":"setup.skipped","symbol":"USD/CAD","barTime":"2026-12-21T11:15:00.000Z","barDate":"2026-12-21","price":1.4409,"trend":null,"fired":false,"reason":"H1 trend is flat: EMA50 1.44262, EMA200 1.43951, slope -0.00082"}
 {"ts":"2026-12-21T11:32:03.720Z","type":"setup.skipped","symbol":"AUD/USD","barTime":"2026-12-21T11:15:00.000Z","barDate":"2026-12-21","price":0.64885,"trend":null,"fired":false,"reason":"H1 trend is flat: EMA50 0.64615, EMA200 0.64852, slope 0.00092"}
 {"ts":"2026-12-21T11:32:03.720Z","type":"setup.skipped","symbol":"NZD/USD","barTime":"2026-12-21T11:15:00.000Z","barDate":"2026-12-21","price":0.53683,"trend":null,"fired":false,"reason":"H1 trend is flat: EMA50 0.53532, EMA200 0.53658, slope 0.00040"}
+{"ts":"2026-12-21T11:36:42.593Z","type":"alert.rejected","alertId":"d5ac1571-c96f-41da-ba66-bc11737982cc","symbol":"USD/JPY","direction":"long","reason":"rejected by the owner"}
