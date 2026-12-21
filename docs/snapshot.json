@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T04:21:18.612Z",
- "lastCheckAt": "2026-12-21T04:21:18.030Z",
+ "updatedAt": "2026-12-21T04:45:37.839Z",
+ "lastCheckAt": "2026-12-21T04:45:37.363Z",
  "open": [
   {
    "pair": "EUR/USD",
@@ -10,8 +10,8 @@
    "takeProfit": 1.06749,
    "openedAt": "2026-12-21T01:20:09.916Z",
    "units": 416000,
-   "lastPrice": 1.0684902667999268,
-   "unrealized": 141.33,
+   "lastPrice": 1.0688328742980957,
+   "unrealized": -1.2,
    "riskUsd": 277.52
   }
  ],
@@ -83,16 +83,16 @@
  "pending": [],
  "approvedCount": 9,
  "ordersCount": 9,
- "equity": 111226.55,
+ "equity": 111084.02,
  "startingEquity": 100000,
  "realizedPnl": 11085.22,
- "unrealizedPnl": 141.33,
+ "unrealizedPnl": -1.2,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
  "todayRealizedPnl": 0,
- "dailyLossStopRemaining": 556.13,
+ "dailyLossStopRemaining": 555.42,
  "consistencyProfitRemaining": 1956.22,
  "consistencyMaxTodayProfit": 1956.22,
  "takeProfitR": 2,
