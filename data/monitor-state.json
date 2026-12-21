@@ -2337,9 +2337,9 @@
         "risk 10.2 pips, within the 15 pip limit",
         "target 2R at 1.06886"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-21T14:38:06.070Z",
+      "orderId": "3a88fa81-20f0-4b39-ac43-0b149f2e4bc8"
     }
   ],
   "orders": [
@@ -2584,16 +2584,33 @@
       "netPnl": 532.48,
       "rMultiple": 1.92,
       "closedAt": "2026-12-21T08:17:03.979Z"
+    },
+    {
+      "id": "3a88fa81-20f0-4b39-ac43-0b149f2e4bc8",
+      "alertId": "1d611a24-08fd-4595-bca9-b08bffdc6337",
+      "symbol": "EUR/USD",
+      "quote": "USD",
+      "side": "short",
+      "units": 274000,
+      "entryPrice": 1.07089,
+      "stop": 1.07191,
+      "takeProfit": 1.06886,
+      "riskPips": 10.2,
+      "riskUsd": 278.61,
+      "openedAt": "2026-12-21T14:38:06.070Z",
+      "status": "open",
+      "lastPrice": 1.07089,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 1600,
     "alerts": 65,
-    "approved": 9,
+    "approved": 10,
     "rejected": 4,
     "expired": 43,
     "suppressed": 94,
-    "orders": 9,
+    "orders": 10,
     "closed": 9,
     "cleared": 8
   }
