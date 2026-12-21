@@ -2441,9 +2441,9 @@
         "risk 7.2 pips, within the 15 pip limit",
         "target 2R at 161.862"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-21T21:08:08.808Z",
+      "orderId": "9cf6d6f7-689c-4524-8fb6-2873607c1db0"
     }
   ],
   "orders": [
@@ -2715,16 +2715,33 @@
       "netPnl": -295.92,
       "rMultiple": -1.06,
       "closedAt": "2026-12-21T15:01:18.926Z"
+    },
+    {
+      "id": "9cf6d6f7-689c-4524-8fb6-2873607c1db0",
+      "alertId": "1a9b8e84-3112-4448-901b-94a214ccb399",
+      "symbol": "USD/JPY",
+      "quote": "JPY",
+      "side": "long",
+      "units": 625000,
+      "entryPrice": 161.718,
+      "stop": 161.646,
+      "takeProfit": 161.862,
+      "riskPips": 7.2,
+      "riskUsd": 278.27,
+      "openedAt": "2026-12-21T21:08:08.808Z",
+      "status": "open",
+      "lastPrice": 161.718,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 1691,
     "alerts": 68,
-    "approved": 10,
+    "approved": 11,
     "rejected": 4,
     "expired": 45,
     "suppressed": 96,
-    "orders": 10,
+    "orders": 11,
     "closed": 10,
     "cleared": 8
   }
