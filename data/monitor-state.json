@@ -6,72 +6,72 @@
   "cash": 111016.33,
   "equity": 111016.33,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-21T22:02:52.008Z",
+  "lastCheckAt": "2026-12-22T01:48:33.932Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-21T21:45:00.000Z",
-    "GBP/USD": "2026-12-21T21:45:00.000Z",
-    "USD/JPY": "2026-12-21T21:45:00.000Z",
-    "USD/CHF": "2026-12-21T21:45:00.000Z",
-    "USD/CAD": "2026-12-21T21:45:00.000Z",
-    "AUD/USD": "2026-12-21T21:45:00.000Z",
-    "NZD/USD": "2026-12-21T21:45:00.000Z"
+    "EUR/USD": "2026-12-22T01:30:00.000Z",
+    "GBP/USD": "2026-12-22T01:30:00.000Z",
+    "USD/JPY": "2026-12-22T01:30:00.000Z",
+    "USD/CHF": "2026-12-22T01:30:00.000Z",
+    "USD/CAD": "2026-12-22T01:30:00.000Z",
+    "AUD/USD": "2026-12-22T01:30:00.000Z",
+    "NZD/USD": "2026-12-22T01:30:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 1.07021,
-      "trend": null,
-      "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.07043, EMA200 1.07504, slope 0.00010"
-    },
-    "GBP/USD": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 1.27727,
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 1.06963,
       "trend": "short",
       "fired": false,
-      "reason": "levels touched (ema, ema) but no setup completed"
+      "reason": "round number 1.07000 touched, but no confirmation candle (close 1.06963)"
+    },
+    "GBP/USD": {
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 1.27632,
+      "trend": "short",
+      "fired": false,
+      "reason": "levels touched (session, ema, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 161.646,
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 161.702,
       "trend": "long",
       "fired": false,
-      "reason": "levels touched (round, swing) but no setup completed"
+      "reason": "EMA50 161.672 touched, but no confirmation candle (close 161.702)"
     },
     "USD/CHF": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 0.86578,
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 0.8662,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.86737, EMA200 0.86433, slope -0.00068"
+      "reason": "H1 trend is flat: EMA50 0.86717, EMA200 0.86436, slope -0.00063"
     },
     "USD/CAD": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 1.43727,
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 1.43737,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.44134, EMA200 1.43947, slope -0.00126"
+      "reason": "H1 trend is flat: EMA50 1.44079, EMA200 1.43938, slope -0.00159"
     },
     "AUD/USD": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 0.64931,
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 0.64868,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.64718, EMA200 0.64858, slope 0.00095"
+      "reason": "H1 trend is flat: EMA50 0.64744, EMA200 0.64860, slope 0.00091"
     },
     "NZD/USD": {
-      "at": "2026-12-21T22:02:52.008Z",
-      "barTime": "2026-12-21T21:45:00.000Z",
-      "price": 0.537,
+      "at": "2026-12-22T01:48:33.932Z",
+      "barTime": "2026-12-22T01:30:00.000Z",
+      "price": 0.53634,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.53589, EMA200 0.53661, slope 0.00052"
+      "reason": "H1 trend is flat: EMA50 0.53604, EMA200 0.53663, slope 0.00048"
     }
   },
   "marketOpen": true,
@@ -2745,7 +2745,7 @@
     }
   ],
   "counts": {
-    "checks": 1705,
+    "checks": 1712,
     "alerts": 68,
     "approved": 11,
     "rejected": 4,
