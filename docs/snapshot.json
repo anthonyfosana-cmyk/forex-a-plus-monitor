@@ -1,36 +1,11 @@
 {
- "updatedAt": "2026-12-23T20:34:44.566Z",
- "lastCheckAt": "2026-12-23T20:34:43.927Z",
- "open": [
-  {
-   "pair": "USD/CHF",
-   "direction": "long",
-   "entry": 0.86632,
-   "stop": 0.86537,
-   "takeProfit": 0.86822,
-   "openedAt": "2026-12-23T13:38:58.390Z",
-   "units": 253000,
-   "lastPrice": 0.8654800057411194,
-   "unrealized": -245.55,
-   "riskUsd": 277.44
-  }
- ],
- "closedCount": 11,
+ "updatedAt": "2026-12-23T20:52:21.636Z",
+ "lastCheckAt": "2026-12-23T20:52:21.129Z",
+ "open": [],
+ "closedCount": 12,
  "wins": 8,
- "losses": 3,
+ "losses": 4,
  "closed": [
-  {
-   "pair": "AUD/USD",
-   "direction": "short",
-   "entry": 0.64037,
-   "exitPrice": 0.64104,
-   "exitAt": "2026-12-17T02:00:00.000Z",
-   "exitReason": "stop",
-   "result": "loss",
-   "pips": -6.7,
-   "rMultiple": -1.12,
-   "netPnl": -309.75
-  },
   {
    "pair": "USD/CHF",
    "direction": "long",
@@ -78,22 +53,34 @@
    "pips": -7.2,
    "rMultiple": -1.1,
    "netPnl": -305.45
+  },
+  {
+   "pair": "USD/CHF",
+   "direction": "long",
+   "entry": 0.86632,
+   "exitPrice": 0.86537,
+   "exitAt": "2026-12-23T20:30:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -9.5,
+   "rMultiple": -1.1,
+   "netPnl": -304.05
   }
  ],
  "pending": [],
  "approvedCount": 12,
  "ordersCount": 12,
- "equity": 110770.78,
+ "equity": 110712.28,
  "startingEquity": 100000,
- "realizedPnl": 11016.33,
- "unrealizedPnl": -245.55,
+ "realizedPnl": 10712.28,
+ "unrealizedPnl": 0,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
- "todayRealizedPnl": 0,
- "dailyLossStopRemaining": 553.85,
- "consistencyProfitRemaining": 1944.06,
+ "todayRealizedPnl": -304.05,
+ "dailyLossStopRemaining": 251.03,
+ "consistencyProfitRemaining": 2248.11,
  "consistencyMaxTodayProfit": 1944.06,
  "takeProfitR": 2,
  "closedTrades": [
@@ -228,6 +215,18 @@
    "pips": -7.2,
    "rMultiple": -1.1,
    "netPnl": -305.45
+  },
+  {
+   "pair": "USD/CHF",
+   "direction": "long",
+   "entry": 0.86632,
+   "exitPrice": 0.86537,
+   "exitAt": "2026-12-23T20:30:00.000Z",
+   "exitReason": "stop",
+   "result": "loss",
+   "pips": -9.5,
+   "rMultiple": -1.1,
+   "netPnl": -304.05
   }
  ]
 }

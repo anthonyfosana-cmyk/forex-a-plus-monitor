@@ -3,72 +3,72 @@
   "mode": "paper-monitor",
   "startedOn": "2026-12-13",
   "startingEquity": 100000,
-  "cash": 111016.33,
-  "equity": 110770.78,
+  "cash": 110712.28,
+  "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-23T20:34:43.927Z",
+  "lastCheckAt": "2026-12-23T20:52:21.129Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-23T20:15:00.000Z",
-    "GBP/USD": "2026-12-23T20:15:00.000Z",
-    "USD/JPY": "2026-12-23T20:15:00.000Z",
-    "USD/CHF": "2026-12-23T20:15:00.000Z",
-    "USD/CAD": "2026-12-23T20:15:00.000Z",
-    "AUD/USD": "2026-12-23T20:15:00.000Z",
-    "NZD/USD": "2026-12-23T20:15:00.000Z"
+    "EUR/USD": "2026-12-23T20:30:00.000Z",
+    "GBP/USD": "2026-12-23T20:30:00.000Z",
+    "USD/JPY": "2026-12-23T20:30:00.000Z",
+    "USD/CHF": "2026-12-23T20:30:00.000Z",
+    "USD/CAD": "2026-12-23T20:30:00.000Z",
+    "AUD/USD": "2026-12-23T20:30:00.000Z",
+    "NZD/USD": "2026-12-23T20:30:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
-      "price": 1.06792,
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
+      "price": 1.06803,
       "trend": "short",
       "fired": false,
-      "reason": "EMA50 1.06797 touched, but no confirmation candle (close 1.06792)"
+      "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
-      "price": 1.2751,
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
+      "price": 1.27523,
       "trend": "short",
       "fired": false,
-      "reason": "EMA50 1.27537 touched, but no confirmation candle (close 1.27510)"
+      "reason": "EMA50 1.27536 touched, but no confirmation candle (close 1.27523)"
     },
     "USD/JPY": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
-      "price": 161.834,
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
+      "price": 161.838,
       "trend": "long",
       "fired": true,
       "reason": "A+ setup"
     },
     "USD/CHF": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
-      "price": 0.86548,
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
+      "price": 0.8654,
       "trend": "long",
       "fired": false,
-      "reason": "swing low 0.86547 touched, but no confirmation candle (close 0.86548)"
+      "reason": "round number 0.86500 touched, but no confirmation candle (close 0.86540)"
     },
     "USD/CAD": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
-      "price": 1.4361,
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
+      "price": 1.43654,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 1.43719, EMA200 1.43824, slope 0.00019"
     },
     "AUD/USD": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
       "price": 0.65062,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (session, round, swing, ema, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-23T20:34:43.927Z",
-      "barTime": "2026-12-23T20:15:00.000Z",
-      "price": 0.53781,
+      "at": "2026-12-23T20:52:21.129Z",
+      "barTime": "2026-12-23T20:30:00.000Z",
+      "price": 0.53775,
       "trend": null,
       "fired": false,
       "reason": "H1 trend is flat: EMA50 0.53726, EMA200 0.53698, slope -0.00004"
@@ -3210,20 +3210,30 @@
       "riskPips": 9.5,
       "riskUsd": 277.44,
       "openedAt": "2026-12-23T13:38:58.390Z",
-      "status": "open",
+      "status": "closed",
       "lastPrice": 0.8654800057411194,
-      "unrealized": -245.55
+      "unrealized": -245.55,
+      "exitPrice": 0.86537,
+      "exitAt": "2026-12-23T20:30:00.000Z",
+      "exitReason": "stop",
+      "result": "loss",
+      "pips": -9.5,
+      "grossPnl": -277.74,
+      "costsUsd": 26.31,
+      "netPnl": -304.05,
+      "rMultiple": -1.1,
+      "closedAt": "2026-12-23T20:52:21.140Z"
     }
   ],
   "counts": {
-    "checks": 1866,
+    "checks": 1873,
     "alerts": 81,
     "approved": 12,
     "rejected": 4,
     "expired": 57,
-    "suppressed": 99,
+    "suppressed": 100,
     "orders": 12,
-    "closed": 11,
+    "closed": 12,
     "cleared": 8
   }
 }
