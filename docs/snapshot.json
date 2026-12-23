@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T13:38:58.973Z",
- "lastCheckAt": "2026-12-23T13:34:17.254Z",
+ "updatedAt": "2026-12-23T15:01:40.714Z",
+ "lastCheckAt": "2026-12-23T15:01:39.512Z",
  "open": [
   {
    "pair": "USD/CHF",
@@ -10,8 +10,8 @@
    "takeProfit": 0.86822,
    "openedAt": "2026-12-23T13:38:58.390Z",
    "units": 253000,
-   "lastPrice": 0.86632,
-   "unrealized": 0,
+   "lastPrice": 0.8671299815177917,
+   "unrealized": 236.33,
    "riskUsd": 277.44
   }
  ],
@@ -83,16 +83,16 @@
  "pending": [],
  "approvedCount": 12,
  "ordersCount": 12,
- "equity": 111016.33,
+ "equity": 111252.66,
  "startingEquity": 100000,
  "realizedPnl": 11016.33,
- "unrealizedPnl": 0,
+ "unrealizedPnl": 236.33,
  "riskPerTradePct": 0.25,
  "dailyLossStopPct": 0.5,
  "consistencyCapPct": 15,
  "maxRiskPips": 15,
  "todayRealizedPnl": 0,
- "dailyLossStopRemaining": 555.08,
+ "dailyLossStopRemaining": 556.26,
  "consistencyProfitRemaining": 1944.06,
  "consistencyMaxTodayProfit": 1944.06,
  "takeProfitR": 2,
