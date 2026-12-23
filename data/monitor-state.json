@@ -2895,9 +2895,9 @@
         "risk 9.5 pips, within the 15 pip limit",
         "target 2R at 0.86822"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "approved",
+      "resolvedAt": "2026-12-23T13:38:58.390Z",
+      "orderId": "a217da3a-c6d7-4e4d-83aa-7b7eb3797a27"
     }
   ],
   "orders": [
@@ -3196,16 +3196,33 @@
       "netPnl": -305.45,
       "rMultiple": -1.1,
       "closedAt": "2026-12-21T22:02:52.015Z"
+    },
+    {
+      "id": "a217da3a-c6d7-4e4d-83aa-7b7eb3797a27",
+      "alertId": "7ec03fb7-6735-437e-a042-8e7f1ebc0c1b",
+      "symbol": "USD/CHF",
+      "quote": "CHF",
+      "side": "long",
+      "units": 253000,
+      "entryPrice": 0.86632,
+      "stop": 0.86537,
+      "takeProfit": 0.86822,
+      "riskPips": 9.5,
+      "riskUsd": 277.44,
+      "openedAt": "2026-12-23T13:38:58.390Z",
+      "status": "open",
+      "lastPrice": 0.86632,
+      "unrealized": 0
     }
   ],
   "counts": {
     "checks": 1838,
     "alerts": 81,
-    "approved": 11,
+    "approved": 12,
     "rejected": 4,
     "expired": 57,
     "suppressed": 97,
-    "orders": 11,
+    "orders": 12,
     "closed": 11,
     "cleared": 8
   }
