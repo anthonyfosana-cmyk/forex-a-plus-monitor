@@ -6,72 +6,72 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-24T06:48:42.921Z",
+  "lastCheckAt": "2026-12-24T07:19:54.712Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-24T06:30:00.000Z",
-    "GBP/USD": "2026-12-24T06:30:00.000Z",
-    "USD/JPY": "2026-12-24T06:30:00.000Z",
-    "USD/CHF": "2026-12-24T06:30:00.000Z",
-    "USD/CAD": "2026-12-24T06:30:00.000Z",
-    "AUD/USD": "2026-12-24T06:30:00.000Z",
-    "NZD/USD": "2026-12-24T06:30:00.000Z"
+    "EUR/USD": "2026-12-24T07:00:00.000Z",
+    "GBP/USD": "2026-12-24T07:00:00.000Z",
+    "USD/JPY": "2026-12-24T07:00:00.000Z",
+    "USD/CHF": "2026-12-24T07:00:00.000Z",
+    "USD/CAD": "2026-12-24T07:00:00.000Z",
+    "AUD/USD": "2026-12-24T07:00:00.000Z",
+    "NZD/USD": "2026-12-24T07:00:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 1.0686,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 1.06895,
       "trend": "short",
       "fired": true,
       "reason": "A+ setup"
     },
     "GBP/USD": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 1.27644,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 1.2767,
       "trend": "short",
       "fired": true,
       "reason": "A+ setup"
     },
     "USD/JPY": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 161.897,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 161.905,
       "trend": "long",
       "fired": false,
-      "reason": "levels touched (session, swing, ema, ema) but no setup completed"
+      "reason": "levels touched (swing, ema, ema) but no setup completed"
     },
     "USD/CHF": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 0.86417,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 0.86439,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.86549, EMA200 0.86471, slope -0.00048"
+      "reason": "H1 trend is flat: EMA50 0.86544, EMA200 0.86470, slope -0.00053"
     },
     "USD/CAD": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 1.435,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 1.43591,
       "trend": "short",
       "fired": false,
-      "reason": "round number 1.43500 touched, but no confirmation candle (close 1.43500)"
+      "reason": "levels touched (swing, ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 0.65185,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 0.65155,
       "trend": "long",
       "fired": false,
-      "reason": "levels touched (session, round, swing, ema, ema) but no setup completed"
+      "reason": "EMA50 0.65120 touched, but no confirmation candle (close 0.65155)"
     },
     "NZD/USD": {
-      "at": "2026-12-24T06:48:42.921Z",
-      "barTime": "2026-12-24T06:30:00.000Z",
-      "price": 0.53868,
+      "at": "2026-12-24T07:19:54.712Z",
+      "barTime": "2026-12-24T07:00:00.000Z",
+      "price": 0.53847,
       "trend": "long",
       "fired": false,
-      "reason": "levels touched (session, swing, ema, ema) but no setup completed"
+      "reason": "EMA50 0.53828 touched, but no confirmation candle (close 0.53847)"
     }
   },
   "marketOpen": true,
@@ -3434,12 +3434,12 @@
     }
   ],
   "counts": {
-    "checks": 1908,
+    "checks": 1915,
     "alerts": 87,
     "approved": 12,
     "rejected": 4,
     "expired": 61,
-    "suppressed": 100,
+    "suppressed": 102,
     "orders": 12,
     "closed": 12,
     "cleared": 8
