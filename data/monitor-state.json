@@ -6,14 +6,14 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-25T07:27:52.646Z",
+  "lastCheckAt": "2026-12-25T14:07:33.328Z",
   "lastBarTime": {
     "EUR/USD": "2026-12-25T06:03:08.000Z",
     "GBP/USD": "2026-12-25T07:00:00.000Z",
     "USD/JPY": "2026-12-25T07:00:00.000Z",
     "USD/CHF": "2026-12-25T07:00:00.000Z",
     "USD/CAD": "2026-12-25T07:00:00.000Z",
-    "AUD/USD": "2026-12-25T07:00:00.000Z",
+    "AUD/USD": "2026-12-25T13:30:00.000Z",
     "NZD/USD": "2026-12-25T07:02:09.000Z"
   },
   "checks": {
@@ -58,12 +58,12 @@
       "reason": "EMA50 1.43403 touched, but no confirmation candle (close 1.43390)"
     },
     "AUD/USD": {
-      "at": "2026-12-25T07:27:52.646Z",
-      "barTime": "2026-12-25T07:00:00.000Z",
-      "price": 0.65193,
+      "at": "2026-12-25T14:07:33.328Z",
+      "barTime": "2026-12-25T13:30:00.000Z",
+      "price": 0.65257,
       "trend": "long",
       "fired": false,
-      "reason": "swing low 0.65168 touched, but no confirmation candle (close 0.65193)"
+      "reason": "EMA50 0.65228 touched, but no confirmation candle (close 0.65257)"
     },
     "NZD/USD": {
       "at": "2026-12-25T07:27:52.646Z",
@@ -3454,9 +3454,10 @@
         "risk 4.1 pips, within the 15 pip limit",
         "target 2R at 0.54031"
       ],
-      "status": "pending",
-      "resolvedAt": null,
-      "orderId": null
+      "status": "expired",
+      "resolvedAt": "2026-12-25T14:07:33.328Z",
+      "orderId": null,
+      "reason": "no decision within 3 M15 bars of the signal"
     }
   ],
   "orders": [
@@ -3785,11 +3786,11 @@
     }
   ],
   "counts": {
-    "checks": 2011,
+    "checks": 2012,
     "alerts": 97,
     "approved": 12,
     "rejected": 4,
-    "expired": 72,
+    "expired": 73,
     "suppressed": 108,
     "orders": 12,
     "closed": 12,
