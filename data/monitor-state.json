@@ -6,14 +6,14 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-25T15:04:30.410Z",
+  "lastCheckAt": "2026-12-25T19:47:24.798Z",
   "lastBarTime": {
     "EUR/USD": "2026-12-25T06:03:08.000Z",
     "GBP/USD": "2026-12-25T07:00:00.000Z",
     "USD/JPY": "2026-12-25T07:00:00.000Z",
     "USD/CHF": "2026-12-25T07:00:00.000Z",
     "USD/CAD": "2026-12-25T14:00:31.000Z",
-    "AUD/USD": "2026-12-25T14:30:00.000Z",
+    "AUD/USD": "2026-12-25T19:30:08.000Z",
     "NZD/USD": "2026-12-25T14:30:07.000Z"
   },
   "checks": {
@@ -58,12 +58,12 @@
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-25T15:04:30.410Z",
-      "barTime": "2026-12-25T14:30:00.000Z",
+      "at": "2026-12-25T19:47:24.798Z",
+      "barTime": "2026-12-25T19:30:08.000Z",
       "price": 0.65257,
       "trend": "long",
       "fired": false,
-      "reason": "EMA50 0.65232 touched, but no confirmation candle (close 0.65257)"
+      "reason": "EMA50 0.65243 touched, but no confirmation candle (close 0.65257)"
     },
     "NZD/USD": {
       "at": "2026-12-25T15:04:30.410Z",
@@ -3786,7 +3786,7 @@
     }
   ],
   "counts": {
-    "checks": 2017,
+    "checks": 2018,
     "alerts": 97,
     "approved": 12,
     "rejected": 4,
