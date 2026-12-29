@@ -6,72 +6,72 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-29T18:57:39.465Z",
+  "lastCheckAt": "2026-12-29T19:11:43.009Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-29T18:30:00.000Z",
-    "GBP/USD": "2026-12-29T18:30:00.000Z",
-    "USD/JPY": "2026-12-29T18:30:00.000Z",
-    "USD/CHF": "2026-12-29T18:30:00.000Z",
-    "USD/CAD": "2026-12-29T18:30:00.000Z",
-    "AUD/USD": "2026-12-29T18:30:00.000Z",
-    "NZD/USD": "2026-12-29T18:30:00.000Z"
+    "EUR/USD": "2026-12-29T18:45:00.000Z",
+    "GBP/USD": "2026-12-29T18:45:00.000Z",
+    "USD/JPY": "2026-12-29T18:45:00.000Z",
+    "USD/CHF": "2026-12-29T18:45:00.000Z",
+    "USD/CAD": "2026-12-29T18:45:00.000Z",
+    "AUD/USD": "2026-12-29T18:45:00.000Z",
+    "NZD/USD": "2026-12-29T18:45:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 1.06326,
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 1.06349,
       "trend": "short",
       "fired": false,
       "reason": "levels touched (round) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 1.27307,
-      "trend": null,
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 1.27319,
+      "trend": "short",
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.27754, EMA200 1.27949, slope 0.00002"
+      "reason": "levels touched (round) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 162.712,
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 162.723,
       "trend": "long",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "EMA50 162.700 touched, but no confirmation candle (close 162.723)"
     },
     "USD/CHF": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 0.86814,
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 0.86802,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (ema) but no setup completed"
     },
     "USD/CAD": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 1.44076,
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 1.44031,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.43626, EMA200 1.43661, slope 0.00082"
+      "reason": "H1 trend is flat: EMA50 1.43642, EMA200 1.43665, slope 0.00097"
     },
     "AUD/USD": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 0.6499,
-      "trend": "long",
-      "fired": false,
-      "reason": "no support within 25 pips of 0.64990 (levels checked: session, round, swing, ema)"
-    },
-    "NZD/USD": {
-      "at": "2026-12-29T18:57:39.465Z",
-      "barTime": "2026-12-29T18:30:00.000Z",
-      "price": 0.53625,
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 0.65007,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.53785, EMA200 0.53767, slope -0.00024"
+      "reason": "H1 trend is flat: EMA50 0.65114, EMA200 0.65043, slope 0.00000"
+    },
+    "NZD/USD": {
+      "at": "2026-12-29T19:11:43.009Z",
+      "barTime": "2026-12-29T18:45:00.000Z",
+      "price": 0.53642,
+      "trend": null,
+      "fired": false,
+      "reason": "H1 trend is flat: EMA50 0.53780, EMA200 0.53766, slope -0.00033"
     }
   },
   "marketOpen": true,
@@ -4135,7 +4135,7 @@
     }
   ],
   "counts": {
-    "checks": 2141,
+    "checks": 2148,
     "alerts": 107,
     "approved": 12,
     "rejected": 4,
