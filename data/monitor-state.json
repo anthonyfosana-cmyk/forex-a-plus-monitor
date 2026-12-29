@@ -6,72 +6,72 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-29T03:17:07.580Z",
+  "lastCheckAt": "2026-12-29T03:39:22.035Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-29T03:00:00.000Z",
-    "GBP/USD": "2026-12-29T03:00:00.000Z",
-    "USD/JPY": "2026-12-29T03:00:00.000Z",
-    "USD/CHF": "2026-12-29T03:00:00.000Z",
-    "USD/CAD": "2026-12-29T03:00:00.000Z",
-    "AUD/USD": "2026-12-29T03:00:00.000Z",
-    "NZD/USD": "2026-12-29T03:00:00.000Z"
+    "EUR/USD": "2026-12-29T03:15:00.000Z",
+    "GBP/USD": "2026-12-29T03:15:00.000Z",
+    "USD/JPY": "2026-12-29T03:15:00.000Z",
+    "USD/CHF": "2026-12-29T03:15:00.000Z",
+    "USD/CAD": "2026-12-29T03:15:00.000Z",
+    "AUD/USD": "2026-12-29T03:15:00.000Z",
+    "NZD/USD": "2026-12-29T03:15:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
       "price": 1.06689,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, swing, ema, ema) but no setup completed"
     },
     "GBP/USD": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
-      "price": 1.27743,
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
+      "price": 1.27711,
       "trend": "short",
       "fired": true,
       "reason": "A+ setup"
     },
     "USD/JPY": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
-      "price": 162.722,
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
+      "price": 162.744,
       "trend": "long",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "USD/CHF": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
-      "price": 0.86567,
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
+      "price": 0.86588,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.86437, EMA200 0.86446, slope 0.00019"
+      "reason": "H1 trend is flat: EMA50 0.86435, EMA200 0.86446, slope 0.00020"
     },
     "USD/CAD": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
-      "price": 1.43652,
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
+      "price": 1.4365,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 1.43523, EMA200 1.43649, slope 0.00004"
+      "reason": "H1 trend is flat: EMA50 1.43526, EMA200 1.43651, slope 0.00013"
     },
     "AUD/USD": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
-      "price": 0.65096,
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
+      "price": 0.65058,
       "trend": "long",
       "fired": false,
-      "reason": "session low (asia) 0.65087 touched, but no confirmation candle (close 0.65096)"
+      "reason": "levels touched (round) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-29T03:17:07.580Z",
-      "barTime": "2026-12-29T03:00:00.000Z",
-      "price": 0.53737,
+      "at": "2026-12-29T03:39:22.035Z",
+      "barTime": "2026-12-29T03:15:00.000Z",
+      "price": 0.53714,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 0.53820, EMA200 0.53770, slope -0.00011"
+      "reason": "H1 trend is flat: EMA50 0.53820, EMA200 0.53769, slope -0.00014"
     }
   },
   "marketOpen": true,
@@ -3993,12 +3993,12 @@
     }
   ],
   "counts": {
-    "checks": 2099,
+    "checks": 2106,
     "alerts": 103,
     "approved": 12,
     "rejected": 4,
     "expired": 76,
-    "suppressed": 108,
+    "suppressed": 109,
     "orders": 12,
     "closed": 12,
     "cleared": 8
