@@ -79,5 +79,7 @@ async function main() {
   } else throw new Error(`unknown command: ${command}`);
 }
 
-main().catch((error) => { console.error(`[live] failed: ${error.message}`); process.exitCode = 1; });
-module.exports = { STATE_FILE };
+if (require.main === module) {
+  main().catch((error) => { console.error(`[live] failed: ${error.message}`); process.exitCode = 1; });
+}
+module.exports = { STATE_FILE, decide };

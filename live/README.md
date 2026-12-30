@@ -93,11 +93,44 @@ Vantage may use symbols like `EURUSD` or `EURUSD.raw`. Set `MT5_SYMBOL_SUFFIX`
 or `liveConfig.json` -> `mt5.symbolSuffix`. The robot appends it to each
 pair's `mt5Symbol`.
 
+## Phone approval page
+
+Anthony can see alerts and approve or reject them from his phone while the
+laptop stays on at home.
+
+1. Start the page on the laptop:
+   `node live/liveWeb.js`
+   It binds to 127.0.0.1:8787 and prints a local URL plus a random access
+   token. Keep both private.
+2. Reach it from the phone. Recommended simple way: a Cloudflare quick tunnel,
+   run on the laptop:
+   `cloudflared tunnel --url http://localhost:8787`
+   This prints an https link that works while the laptop is on. The link and
+   the token are the keys to approving, so keep them private (do not share the
+   link, do not post it). Tailscale is another option if you prefer it.
+3. Open the link on the phone, enter or keep the token in the URL, and tap
+   Approve or Reject on a pending alert.
+
+The page auto-refreshes every few seconds. It shows account equity and mode
+(safe or live), any open position, pending alerts with time left before
+expiry, and the last few closed trades with pips and dollars.
+
+The page never places an order by itself. Only a tap on Approve places one,
+and only for a pending alert that still passes the checks (one open position,
+2 pip price window, daily loss stop, 15% consistency cap, MT5 execution in
+live mode, simulated order in safe mode). If a check fails, the plain reason
+is shown on the page.
+
+The page reads the same state as `node live/liveTick.js`. New alerts are
+created by ticks, so run `node live/liveTick.js` on a schedule (for example
+with Windows Task Scheduler, every 5 minutes) while the laptop is on.
+
 ## Files
 
 - `live/liveConfig.json` - config (no secrets).
 - `live/liveMonitor.js` - core robot logic.
 - `live/liveTick.js` - one tick / approve / reject / list.
+- `live/liveWeb.js` - phone approval page (loopback only, token protected).
 - `live/mt5_executor.py` - Python bridge to MT5 (Windows only).
 - `live/data/live-state.json` - robot state (created at runtime).
 - `live/data/live-journal.jsonl` - robot journal (created at runtime).
