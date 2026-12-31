@@ -6,72 +6,72 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-31T16:42:29.287Z",
+  "lastCheckAt": "2026-12-31T17:06:18.101Z",
   "lastBarTime": {
-    "EUR/USD": "2026-12-31T16:15:00.000Z",
-    "GBP/USD": "2026-12-31T16:15:00.000Z",
-    "USD/JPY": "2026-12-31T16:15:00.000Z",
-    "USD/CHF": "2026-12-31T16:15:00.000Z",
-    "USD/CAD": "2026-12-31T16:15:00.000Z",
-    "AUD/USD": "2026-12-31T16:15:00.000Z",
-    "NZD/USD": "2026-12-31T16:15:00.000Z"
+    "EUR/USD": "2026-12-31T16:45:00.000Z",
+    "GBP/USD": "2026-12-31T16:45:00.000Z",
+    "USD/JPY": "2026-12-31T16:45:00.000Z",
+    "USD/CHF": "2026-12-31T16:45:00.000Z",
+    "USD/CAD": "2026-12-31T16:45:00.000Z",
+    "AUD/USD": "2026-12-31T16:45:00.000Z",
+    "NZD/USD": "2026-12-31T16:45:00.000Z"
   },
   "checks": {
     "EUR/USD": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 1.05619,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 1.05574,
       "trend": "short",
       "fired": false,
-      "reason": "no resistance within 25 pips of 1.05619 (levels checked: session, round, swing, ema)"
+      "reason": "no resistance within 25 pips of 1.05574 (levels checked: session, round, swing, ema)"
     },
     "GBP/USD": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 1.26878,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 1.26871,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (round, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 162.836,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 162.865,
       "trend": "long",
       "fired": false,
-      "reason": "no support within 25 pips of 162.836 (levels checked: session, round, swing, ema)"
+      "reason": "no support within 25 pips of 162.865 (levels checked: session, round, swing, ema)"
     },
     "USD/CHF": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 0.87351,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 0.87358,
       "trend": "long",
       "fired": false,
-      "reason": "no support within 25 pips of 0.87351 (levels checked: session, round, swing, ema)"
+      "reason": "no support within 25 pips of 0.87358 (levels checked: session, round, swing, ema)"
     },
     "USD/CAD": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 1.4437,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 1.4444,
       "trend": "long",
       "fired": false,
-      "reason": "EMA50 1.44275 touched, but no confirmation candle (close 1.44370)"
+      "reason": "levels touched (ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 0.64885,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 0.64847,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "EMA50 0.64878 touched, but no confirmation candle (close 0.64847)"
     },
     "NZD/USD": {
-      "at": "2026-12-31T16:42:29.287Z",
-      "barTime": "2026-12-31T16:15:00.000Z",
-      "price": 0.53342,
+      "at": "2026-12-31T17:06:18.101Z",
+      "barTime": "2026-12-31T16:45:00.000Z",
+      "price": 0.53294,
       "trend": "short",
-      "fired": true,
-      "reason": "A+ setup"
+      "fired": false,
+      "reason": "levels touched (session, round, swing, ema, ema) but no setup completed"
     }
   },
   "marketOpen": true,
@@ -4798,7 +4798,7 @@
     }
   ],
   "counts": {
-    "checks": 2288,
+    "checks": 2295,
     "alerts": 126,
     "approved": 12,
     "rejected": 4,
