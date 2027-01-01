@@ -6,15 +6,15 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2026-12-31T22:38:17.620Z",
+  "lastCheckAt": "2027-01-01T00:18:01.810Z",
   "lastBarTime": {
     "EUR/USD": "2026-12-31T22:15:00.000Z",
     "GBP/USD": "2026-12-31T22:15:00.000Z",
     "USD/JPY": "2026-12-31T22:02:11.000Z",
     "USD/CHF": "2026-12-31T21:59:56.000Z",
-    "USD/CAD": "2026-12-31T22:12:27.000Z",
-    "AUD/USD": "2026-12-31T22:15:00.000Z",
-    "NZD/USD": "2026-12-31T22:15:00.000Z"
+    "USD/CAD": "2027-01-01T00:00:00.000Z",
+    "AUD/USD": "2027-01-01T00:00:00.000Z",
+    "NZD/USD": "2027-01-01T00:00:00.000Z"
   },
   "checks": {
     "EUR/USD": {
@@ -50,28 +50,28 @@
       "reason": "levels touched (ema) but no setup completed"
     },
     "USD/CAD": {
-      "at": "2026-12-31T22:38:17.620Z",
-      "barTime": "2026-12-31T22:12:27.000Z",
+      "at": "2027-01-01T00:18:01.810Z",
+      "barTime": "2027-01-01T00:00:00.000Z",
       "price": 1.4464,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (session, round, ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2026-12-31T22:38:17.620Z",
-      "barTime": "2026-12-31T22:15:00.000Z",
+      "at": "2027-01-01T00:18:01.810Z",
+      "barTime": "2027-01-01T00:00:00.000Z",
       "price": 0.64779,
       "trend": "short",
       "fired": false,
-      "reason": "levels touched (session, round, swing, ema, ema) but no setup completed"
+      "reason": "levels touched (prior_day, session, round, swing, ema, ema) but no setup completed"
     },
     "NZD/USD": {
-      "at": "2026-12-31T22:38:17.620Z",
-      "barTime": "2026-12-31T22:15:00.000Z",
-      "price": 0.53194,
+      "at": "2027-01-01T00:18:01.810Z",
+      "barTime": "2027-01-01T00:00:00.000Z",
+      "price": 0.53189,
       "trend": "short",
       "fired": false,
-      "reason": "session high (asia) 0.53214 touched, but no confirmation candle (close 0.53194)"
+      "reason": "session high (asia) 0.53214 touched, but no confirmation candle (close 0.53189)"
     }
   },
   "marketOpen": true,
@@ -4836,7 +4836,7 @@
     }
   ],
   "counts": {
-    "checks": 2315,
+    "checks": 2318,
     "alerts": 127,
     "approved": 12,
     "rejected": 4,
