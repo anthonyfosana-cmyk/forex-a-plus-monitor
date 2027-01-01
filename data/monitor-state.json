@@ -6,15 +6,15 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2027-01-01T18:27:52.430Z",
+  "lastCheckAt": "2027-01-01T18:58:44.883Z",
   "lastBarTime": {
     "EUR/USD": "2027-01-01T03:00:00.000Z",
     "GBP/USD": "2027-01-01T03:00:00.000Z",
-    "USD/JPY": "2027-01-01T18:00:00.000Z",
+    "USD/JPY": "2027-01-01T18:30:00.000Z",
     "USD/CHF": "2027-01-01T03:00:00.000Z",
     "USD/CAD": "2027-01-01T18:00:30.000Z",
-    "AUD/USD": "2027-01-01T18:00:00.000Z",
-    "NZD/USD": "2027-01-01T18:00:00.000Z"
+    "AUD/USD": "2027-01-01T18:29:44.000Z",
+    "NZD/USD": "2027-01-01T18:29:44.000Z"
   },
   "checks": {
     "EUR/USD": {
@@ -34,12 +34,12 @@
       "reason": "levels touched (session, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2027-01-01T18:27:52.430Z",
-      "barTime": "2027-01-01T18:00:00.000Z",
+      "at": "2027-01-01T18:58:44.883Z",
+      "barTime": "2027-01-01T18:30:00.000Z",
       "price": 162.55,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 162.58467, EMA200 162.27705, slope -0.01705"
+      "reason": "H1 trend is flat: EMA50 162.58467, EMA200 162.27706, slope -0.01705"
     },
     "USD/CHF": {
       "at": "2027-01-01T03:15:55.600Z",
@@ -58,20 +58,20 @@
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2027-01-01T18:27:52.430Z",
-      "barTime": "2027-01-01T18:00:00.000Z",
+      "at": "2027-01-01T18:58:44.883Z",
+      "barTime": "2027-01-01T18:29:44.000Z",
       "price": 0.64775,
       "trend": "short",
       "fired": false,
-      "reason": "EMA50 0.64780 touched, but no confirmation candle (close 0.64775)"
+      "reason": "EMA50 0.64779 touched, but no confirmation candle (close 0.64775)"
     },
     "NZD/USD": {
-      "at": "2027-01-01T18:27:52.430Z",
-      "barTime": "2027-01-01T18:00:00.000Z",
+      "at": "2027-01-01T18:58:44.883Z",
+      "barTime": "2027-01-01T18:29:44.000Z",
       "price": 0.53189,
       "trend": "short",
       "fired": false,
-      "reason": "EMA50 0.53204 touched, but no confirmation candle (close 0.53189)"
+      "reason": "EMA50 0.53203 touched, but no confirmation candle (close 0.53189)"
     }
   },
   "marketOpen": true,
@@ -4871,7 +4871,7 @@
     }
   ],
   "counts": {
-    "checks": 2345,
+    "checks": 2348,
     "alerts": 128,
     "approved": 12,
     "rejected": 4,
