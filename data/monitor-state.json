@@ -6,7 +6,7 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2027-01-01T18:58:44.883Z",
+  "lastCheckAt": "2027-01-01T21:56:10.033Z",
   "lastBarTime": {
     "EUR/USD": "2027-01-01T03:00:00.000Z",
     "GBP/USD": "2027-01-01T03:00:00.000Z",
@@ -74,7 +74,7 @@
       "reason": "EMA50 0.53203 touched, but no confirmation candle (close 0.53189)"
     }
   },
-  "marketOpen": true,
+  "marketOpen": false,
   "alerts": [
     {
       "id": "a0d6ed97-191e-4fc8-9002-de695fe186e1",
