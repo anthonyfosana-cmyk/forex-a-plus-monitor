@@ -6,15 +6,15 @@
   "cash": 110712.28,
   "equity": 110712.28,
   "peakEquity": 111617.7,
-  "lastCheckAt": "2027-01-01T15:54:20.713Z",
+  "lastCheckAt": "2027-01-01T18:27:52.430Z",
   "lastBarTime": {
     "EUR/USD": "2027-01-01T03:00:00.000Z",
     "GBP/USD": "2027-01-01T03:00:00.000Z",
-    "USD/JPY": "2027-01-01T15:30:00.000Z",
+    "USD/JPY": "2027-01-01T18:00:00.000Z",
     "USD/CHF": "2027-01-01T03:00:00.000Z",
-    "USD/CAD": "2027-01-01T11:00:30.000Z",
-    "AUD/USD": "2027-01-01T15:29:46.000Z",
-    "NZD/USD": "2027-01-01T15:29:46.000Z"
+    "USD/CAD": "2027-01-01T18:00:30.000Z",
+    "AUD/USD": "2027-01-01T18:00:00.000Z",
+    "NZD/USD": "2027-01-01T18:00:00.000Z"
   },
   "checks": {
     "EUR/USD": {
@@ -34,12 +34,12 @@
       "reason": "levels touched (session, ema) but no setup completed"
     },
     "USD/JPY": {
-      "at": "2027-01-01T15:54:20.713Z",
-      "barTime": "2027-01-01T15:30:00.000Z",
+      "at": "2027-01-01T18:27:52.430Z",
+      "barTime": "2027-01-01T18:00:00.000Z",
       "price": 162.55,
       "trend": null,
       "fired": false,
-      "reason": "H1 trend is flat: EMA50 162.58909, EMA200 162.26886, slope -0.01923"
+      "reason": "H1 trend is flat: EMA50 162.58467, EMA200 162.27705, slope -0.01705"
     },
     "USD/CHF": {
       "at": "2027-01-01T03:15:55.600Z",
@@ -50,28 +50,28 @@
       "reason": "levels touched (ema) but no setup completed"
     },
     "USD/CAD": {
-      "at": "2027-01-01T11:27:00.384Z",
-      "barTime": "2027-01-01T11:00:30.000Z",
+      "at": "2027-01-01T18:27:52.430Z",
+      "barTime": "2027-01-01T18:00:30.000Z",
       "price": 1.4464,
       "trend": "long",
       "fired": false,
       "reason": "levels touched (session, round, swing, ema) but no setup completed"
     },
     "AUD/USD": {
-      "at": "2027-01-01T15:54:20.713Z",
-      "barTime": "2027-01-01T15:29:46.000Z",
+      "at": "2027-01-01T18:27:52.430Z",
+      "barTime": "2027-01-01T18:00:00.000Z",
       "price": 0.64775,
       "trend": "short",
       "fired": false,
-      "reason": "session high (london) 0.64779 touched, but no confirmation candle (close 0.64775)"
+      "reason": "EMA50 0.64780 touched, but no confirmation candle (close 0.64775)"
     },
     "NZD/USD": {
-      "at": "2027-01-01T15:54:20.713Z",
-      "barTime": "2027-01-01T15:29:46.000Z",
+      "at": "2027-01-01T18:27:52.430Z",
+      "barTime": "2027-01-01T18:00:00.000Z",
       "price": 0.53189,
       "trend": "short",
       "fired": false,
-      "reason": "EMA50 0.53207 touched, but no confirmation candle (close 0.53189)"
+      "reason": "EMA50 0.53204 touched, but no confirmation candle (close 0.53189)"
     }
   },
   "marketOpen": true,
@@ -4871,7 +4871,7 @@
     }
   ],
   "counts": {
-    "checks": 2341,
+    "checks": 2345,
     "alerts": 128,
     "approved": 12,
     "rejected": 4,
